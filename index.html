@@ -1920,7 +1920,6 @@
             <div style="display:flex;gap:6px;">
               <button onclick="openDetail('${escapeHtml(item.id)}')">详情</button>
               <button onclick="openEdit('${escapeHtml(item.id)}')">编辑</button>
-              <button class="btn-danger" onclick="deleteEntry('${escapeHtml(item.id)}')">删除</button>
             </div>
           </div>
         </article>
@@ -2183,14 +2182,6 @@
       document.getElementById('tagsInput').value = (item.tags || []).join(', ');
       document.getElementById('editorInput').value = localStorage.getItem(CURRENT_EDITOR_KEY) || '';
       modal.classList.add('open');
-    };
-
-    window.deleteEntry = (id) => {
-      if (!confirm('确定删除这条暗语吗？')) return;
-      items = items.filter(i => i.id !== id);
-      saveData();
-      updateFilterOptions();
-      render();
     };
 
     document.getElementById('cancelBtn').onclick = () => modal.classList.remove('open');
