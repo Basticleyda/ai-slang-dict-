@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 暗语/黑话速查辞典</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 配置 Tailwind 深色模式与字体 -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', '"Helvetica Neue"', 'Arial', '"Noto Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- 引入 Google Fonts Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* 自定义滚动条与高亮样式 */
+        mark {
+            background-color: #fef08a;
+            color: #1e293b;
+            padding: 0 2px;
+            border-radius: 3px;
+            font-weight: 500;
+        }
+        .dark mark {
+            background-color: #854d0e;
+            color: #fef08a;
+        }
+        /* 隐藏筛选栏横向滚动条但保持可滚动 */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* 弹窗动画 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.97); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .modal-animate {
+            animation: fadeIn 0.16s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200 antialiased">
+
+    <!-- 顶部导航栏 -->
+    <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+            <!-- 左侧 Logo 与标题 -->
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white shadow-sm shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                    </svg>
+                </div>
+                <div class="truncate">
+                    <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white truncate">AI 暗语速查辞典</h1>
+                    <p class="hidden sm:block text-xs text-slate-500 dark:text-slate-400">个人本地词库 · 即时搜索 · 自动保存</p>
+                </div>
+            </div>
+
+            <!-- 右侧操作按钮组 -->
+            <div class="flex items-center gap-2 shrink-0">
+                <!-- 导入导出下拉/按钮组 -->
+                <div class="hidden md:flex items-center gap-1.5 mr-1">
+                    <button id="exportBtn" title="导出 JSON 备份" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                        </svg>
+                        导出
+                    </button>
+                    <label title="导入 JSON 备份" class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                        </svg>
+                        导入
+                        <input id="importInput" type="file" accept=".json" class="hidden">
+                    </label>
+                    <button id="resetBtn" title="恢复默认词库" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/50 dark:hover:text-rose-400 rounded-lg transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                        </svg>
+                        重置
+                    </button>
+                </div>
+
+                <!-- 移动端菜单按钮（用于导入/导出/重置） -->
+                <button id="mobileMenuBtn" class="md:hidden p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors" aria-label="数据管理">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v.01M12 12v.01M12 18v.01"/>
+                    </svg>
+                </button>
+
+                <!-- 深浅色切换按钮 -->
+                <button id="themeToggle" class="p-2 text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg transition-colors" aria-label="切换深色模式" title="切换深色/浅色主题">
+                    <!-- 太阳图标 (深色模式下显示) -->
+                    <svg id="sunIcon" class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                    </svg>
+                    <!-- 月亮图标 (浅色模式下显示) -->
+                    <svg id="moonIcon" class="w-5 h-5 block dark:hidden text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                    </svg>
+                </button>
+
+                <!-- 新增暗语主按钮 -->
+                <button id="addBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 rounded-xl shadow-sm transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+                    </svg>
+                    <span>新增暗语</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 移动端数据管理抽屉 -->
+        <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-2.5 flex items-center justify-around gap-2">
+            <button id="exportBtnMobile" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 rounded-lg">
+                导出 JSON
+            </button>
+            <label class="flex-1 cursor-pointer inline-flex items-center justify-center gap-1.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 rounded-lg">
+                导入 JSON
+                <input id="importInputMobile" type="file" accept=".json" class="hidden">
+            </label>
+            <button id="resetBtnMobile" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2 text-xs font-medium text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 rounded-lg">
+                恢复默认
+            </button>
+        </div>
+    </header>
+
+    <!-- 主体内容区 -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- 搜索框区域 -->
+        <section class="max-w-3xl mx-auto mb-6">
+            <div class="relative group">
+                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                    <svg class="w-5 h-5 text-slate-400 group-focus-within:text-indigo-500 transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                </div>
+                <input
+                    id="searchInput"
+                    type="text"
+                    placeholder="搜索暗语、平台、厂商、解释或标签... (按 / 或 Ctrl+K 聚焦)"
+                    autocomplete="off"
+                    class="w-full pl-11 pr-24 py-3.5 text-sm sm:text-base bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 transition-all"
+                >
+                <!-- 清除按钮与快捷键提示 -->
+                <div class="absolute inset-y-0 right-0 pr-3 flex items-center gap-1.5">
+                    <button id="clearSearchBtn" class="hidden p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" title="清空搜索 (Esc)">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                    <kbd class="hidden sm:inline-flex items-center px-2 py-1 text-[11px] font-medium text-slate-400 dark:text-slate-500 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-md">
+                        /
+                    </kbd>
+                </div>
+            </div>
+        </section>
+
+        <!-- 分类与标签筛选栏 -->
+        <section class="mb-6 space-y-3">
+            <!-- 平台分类筛选 -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="categoryBar">
+                <!-- 由 JS 动态渲染 -->
+            </div>
+
+            <!-- 特征标签筛选 -->
+            <div class="flex flex-wrap items-center gap-1.5" id="tagBar">
+                <span class="text-xs font-medium text-slate-400 dark:text-slate-500 mr-1">常用标签：</span>
+                <!-- 由 JS 动态渲染 -->
+            </div>
+        </section>
+
+        <!-- 结果状态条 -->
+        <div class="flex items-center justify-between mb-4 text-xs text-slate-500 dark:text-slate-400">
+            <div id="resultSummary">正在加载词库...</div>
+            <button id="resetFiltersBtn" class="hidden text-indigo-600 dark:text-indigo-400 hover:underline font-medium">
+                清除所有筛选
+            </button>
+        </div>
+
+        <!-- 卡片网格 -->
+        <section id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            <!-- 词条卡片由 JS 动态渲染 -->
+        </section>
+
+        <!-- 空状态提示 -->
+        <div id="emptyState" class="hidden py-16 text-center">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-slate-100 dark:bg-slate-800/80 flex items-center justify-center text-slate-400">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+                </svg>
+            </div>
+            <h3 class="text-base font-semibold text-slate-800 dark:text-slate-200 mb-1">没有找到匹配的暗语</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mb-5">尝试换个关键词搜索，或者直接将这个新暗语收录进来。</p>
+            <button id="emptyAddBtn" class="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl transition-colors">
+                + 收录当前暗语
+            </button>
+        </div>
+    </main>
+
+    <!-- 页脚统计信息 -->
+    <footer class="border-t border-slate-200/80 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50 py-5 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+            <div id="footerStats">词库共 0 条记录 · 当前显示 0 条</div>
+            <div>数据存储在浏览器本地 (localStorage) · 建议定期导出 JSON 备份</div>
+        </div>
+    </footer>
+
+    <!-- 新增 / 编辑暗语弹窗 -->
+    <div id="entryModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/50 backdrop-blur-sm">
+        <div class="modal-animate w-full max-w-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl overflow-hidden max-h-[90vh] flex flex-col">
+            <!-- 弹窗头部 -->
+            <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                <h2 id="modalTitle" class="text-base font-bold text-slate-900 dark:text-white">新增暗语词条</h2>
+                <button id="closeModalBtn" class="p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- 表单内容 -->
+            <form id="entryForm" class="p-6 space-y-4 overflow-y-auto">
+                <input type="hidden" id="entryId">
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                        暗语 / 缩写名称 <span class="text-rose-500">*</span>
+                    </label>
+                    <input id="fieldTerm" type="text" required placeholder="例如：ccmax、vt-gemini、0注入"
+                        class="w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 text-slate-900 dark:text-white">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                            所属生态 / 分类 <span class="text-rose-500">*</span>
+                        </label>
+                        <select id="fieldCategory" required
+                            class="w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 text-slate-900 dark:text-white">
+                            <option value="Anthropic (Claude)">Anthropic (Claude)</option>
+                            <option value="OpenAI (GPT/Codex)">OpenAI (GPT/Codex)</option>
+                            <option value="Google (Gemini)">Google (Gemini)</option>
+                            <option value="Amazon AWS">Amazon AWS</option>
+                            <option value="Microsoft Azure">Microsoft Azure</option>
+                            <option value="计费与风控通用术语">计费与风控通用术语</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                            参考倍率 / 价格（可选）
+                        </label>
+                        <input id="fieldRate" type="text" placeholder="例如：2.1—刀、0.15—刀"
+                            class="w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 text-slate-900 dark:text-white">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                        渠道 / 细分平台说明（可选）
+                    </label>
+                    <input id="fieldPlatform" type="text" placeholder="例如：Google Vertex AI、AWS Bedrock 托管"
+                        class="w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 text-slate-900 dark:text-white">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                        简明解释 <span class="text-rose-500">*</span>
+                    </label>
+                    <textarea id="fieldMeaning" required rows="3" placeholder="用清晰简洁的语言解释这个暗语的含义..."
+                        class="w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 text-slate-900 dark:text-white resize-none"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                        详细备注 / 避坑提示（可选）
+                    </label>
+                    <textarea id="fieldNote" rows="2" placeholder="例如：高并发需关注限流情况、正式上量前建议先测首字延迟..."
+                        class="w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 text-slate-900 dark:text-white resize-none"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                        标签（用逗号分隔）
+                    </label>
+                    <input id="fieldTags" type="text" placeholder="例如：可蒸馏, 0注入, 官转"
+                        class="w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 text-slate-900 dark:text-white">
+                </div>
+
+                <div class="pt-2 flex items-center justify-end gap-2.5">
+                    <button type="button" id="cancelModalBtn" class="px-4 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-xl transition-colors">
+                        取消
+                    </button>
+                    <button type="submit" class="px-5 py-2 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-sm transition-colors">
+                        保存词条
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 自定义确认弹窗 (替代原生 confirm) -->
+    <div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/50 backdrop-blur-sm">
+        <div class="modal-animate w-full max-w-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl p-6">
+            <h3 id="confirmTitle" class="text-base font-bold text-slate-900 dark:text-white mb-2">确认操作</h3>
+            <p id="confirmMessage" class="text-sm text-slate-500 dark:text-slate-400 mb-6">确定要执行此操作吗？</p>
+            <div class="flex items-center justify-end gap-2.5">
+                <button id="confirmCancelBtn" class="px-4 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-xl transition-colors">
+                    取消
+                </button>
+                <button id="confirmOkBtn" class="px-4 py-2 text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-xl transition-colors">
+                    确认
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast 消息提示 -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
+        <div class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs sm:text-sm font-medium shadow-lg flex items-center gap-2">
+            <span id="toastText">已复制</span>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * ==========================================
+         * 1. 默认预置词库数据（共 16 条已解析暗语）
+         * ==========================================
+         */
+        const STORAGE_KEY = 'ai_slang_dictionary_v1';
+        const THEME_KEY = 'ai_slang_theme_v1';
+
+        const CATEGORIES = [
+            '全部',
+            'Anthropic (Claude)',
+            'OpenAI (GPT/Codex)',
+            'Google (Gemini)',
+            'Amazon AWS',
+            'Microsoft Azure',
+            '计费与风控通用术语'
+        ];
+
+        const QUICK_TAGS = ['可蒸馏', '0注入', '保真可溯源', '高缓', '号池', '官转', '反代'];
+
+        const DEFAULT_ENTRIES = [
+            // --- 计费与风控通用术语 (5条) ---
+            {
+                id: 'def-1',
+                term: 'X.X—刀',
+                category: '计费与风控通用术语',
+                platform: '通用计费口径',
+                rate: '常见 0.15 ~ 3.5 倍率',
+                meaning: '这里的“刀”指美元（$），但不是固定卖几美元，而是按官方标准 API 价格的倍率结算。例如 3.2—刀 通常指官方消耗 1 美元额度时，中转方按 3.2 倍折算计费。',
+                note: '倍率极低（如 0.15/0.18）往往和缓存命中机制、号池共享并发或速率限制绑定，不能只看标称单价。',
+                tags: ['倍率计费', '通用术语']
+            },
+            {
+                id: 'def-2',
+                term: '可蒸馏',
+                category: '计费与风控通用术语',
+                platform: '模型训练 / 数据采集',
+                rate: '',
+                meaning: '允许买方高频并发调用、批量抓取高质量输入输出对（I/O Pairs），用于训练或微调自家模型。',
+                note: '相对的还有“禁蒸馏”。部分严控渠道一旦检测到蒸馏流量特征，会直接封号或大幅限流。',
+                tags: ['可蒸馏', '风控']
+            },
+            {
+                id: 'def-3',
+                term: '0注入',
+                category: '计费与风控通用术语',
+                platform: '请求完整性承诺',
+                rate: '',
+                meaning: '卖方承诺不会在请求中篡改、拼接或偷偷塞入额外的系统提示词（System Prompt）及隐藏上下文，保证请求和返回内容干净原生。',
+                note: '多为卖方口头承诺，上量前建议用特定指令测试输出边界与格式一致性。',
+                tags: ['0注入', '保真']
+            },
+            {
+                id: 'def-4',
+                term: '保真可溯源',
+                category: '计费与风控通用术语',
+                platform: '渠道验真',
+                rate: '',
+                meaning: '强调返回结果来自真实的原厂模型（没有用小模型冒充或偷换降智），且调用链路、账单或凭证支持核验与追溯来源。',
+                note: '是区分“靠谱官转/云渠道”与“劣质掺假中转”的重要卖点。',
+                tags: ['保真可溯源', '风控']
+            },
+            {
+                id: 'def-5',
+                term: '不降智',
+                category: '计费与风控通用术语',
+                platform: '输出质量保障',
+                rate: '',
+                meaning: '没有因为账号风控、并发过高或路由切到低算力节点，而出现逻辑推理变弱、敷衍回答或代码能力缩水的情况。',
+                note: '正式使用前建议用固定基准题集测试首字延迟、长上下文表现和推理稳定性。',
+                tags: ['不降智', '风控']
+            },
+
+            // --- Anthropic / AWS Claude 生态 (5条) ---
+            {
+                id: 'def-6',
+                term: 'claude管转',
+                category: 'Anthropic (Claude)',
+                platform: 'Anthropic 官方 API 中转',
+                rate: '参考 3.2—刀',
+                meaning: '走 Anthropic 官方或管理端渠道的 Claude API 中转服务，模型原汁原味，稳定度通常较高。',
+                note: '常见描述如“claude管转 无fable系列 可蒸馏 3.2—刀”。',
+                tags: ['官转', '可蒸馏']
+            },
+            {
+                id: 'def-7',
+                term: '无fable系列',
+                category: 'Anthropic (Claude)',
+                platform: 'Anthropic Claude 分支标识',
+                rate: '',
+                meaning: '指该 Claude 渠道不包含 Fable 相关系列或特定版本模型。购买前需确认自己的业务是否依赖对应系列。',
+                note: '通常出现在“claude管转”报价中用于明确可用模型范围。',
+                tags: ['模型范围']
+            },
+            {
+                id: 'def-8',
+                term: 'ccmax',
+                category: 'Anthropic (Claude)',
+                platform: 'Claude Code / Max 订阅高配通道',
+                rate: '参考 2.1—刀',
+                meaning: '圈内常把 Claude Max 订阅或 Claude Code Max 对应的高配号池/通道简称为 ccmax，通常支持全模型且性价比高。',
+                note: '常见描述：“ccmax 全模型，0注入，可蒸馏，2.1—刀”。',
+                tags: ['号池', '0注入', '可蒸馏']
+            },
+            {
+                id: 'def-9',
+                term: 'aws伪',
+                category: 'Amazon AWS',
+                platform: 'AWS Bedrock（托管 Claude）',
+                rate: '参考 3.1—刀',
+                meaning: '伪装、模拟或非原生直连特征的 AWS Bedrock 渠道叫法（相对于原生/特定标记渠道的区分简称），底层模型通常仍是 Anthropic 的 Claude。',
+                note: '常见描述：“aws伪 全模 3.1—刀”，“全模”表示支持该渠道下的全部可用模型。',
+                tags: ['AWS', '全模']
+            },
+            {
+                id: 'def-10',
+                term: 'awsb / 带f',
+                category: 'Amazon AWS',
+                platform: 'AWS Bedrock 分支渠道',
+                rate: '参考 3.5—刀',
+                meaning: 'awsb 是另一类 AWS 相关渠道分支/标识；“带f”表示带有 f 标识/特性/版本分支（圈内对特定模型变体或通道标记的简写）。',
+                note: '常见描述：“awsb 全模 带f 3.5—刀”。',
+                tags: ['AWS', '全模']
+            },
+            {
+                id: 'def-11',
+                term: 'kiro / 高缓',
+                category: 'Amazon AWS',
+                platform: 'AWS Kiro 额度池（AI 编程工具/IDE）',
+                rate: '参考 0.15—刀',
+                meaning: 'kiro 指 AWS 生态下的 Kiro 相关渠道或额度池，底层主要也是调用 Claude 等模型；“高缓”指高缓存命中率（Prompt Cache 利用率高）。',
+                note: '非常适合长上下文、多轮对话场景，因缓存成本低所以单价极低，但高并发跑量需关注命中率与稳定性。',
+                tags: ['高缓', '号池', 'AWS']
+            },
+
+            // --- OpenAI / Azure 生态 (3条) ---
+            {
+                id: 'def-12',
+                term: 'oai官转',
+                category: 'OpenAI (GPT/Codex)',
+                platform: 'OpenAI 官方 API 中转',
+                rate: '参考 2.8—刀',
+                meaning: '走 OpenAI 官方渠道的 API 中转服务，模型原厂保真且通常支持账单/调用链路溯源。',
+                note: '常见描述：“oai官转，保真可溯源 2.8—刀”。',
+                tags: ['官转', '保真可溯源']
+            },
+            {
+                id: 'def-13',
+                term: 'codex pro号池',
+                category: 'OpenAI (GPT/Codex)',
+                platform: 'OpenAI Codex / ChatGPT Pro 订阅号池',
+                rate: '参考 0.18—刀',
+                meaning: '基于 Codex 或 ChatGPT Pro 订阅账号池反代提取额度提供的调用资源。倍率极低，适合对成本敏感的代码或通用场景。',
+                note: '常见描述：“codex pro号池 不降智 可溯源 0.18—刀”，号池渠道需重点关注并发限制与稳定性。',
+                tags: ['号池', '不降智', '保真可溯源', '反代']
+            },
+            {
+                id: 'def-14',
+                term: 'azgpt',
+                category: 'Microsoft Azure',
+                platform: 'Azure OpenAI Service',
+                rate: '参考 1.3—刀',
+                meaning: 'Microsoft Azure 平台托管的 OpenAI GPT 模型渠道（底层模型仍是 OpenAI 的，走微软云出账和调用）。',
+                note: '报价单中常标注“文本模型”，表示仅限文本类模型，不含生图、音视频等多模态功能。',
+                tags: ['保真可溯源', '微软云']
+            },
+
+            // --- Google 生态 (3条) ---
+            {
+                id: 'def-15',
+                term: 'vt-gemini',
+                category: 'Google (Gemini)',
+                platform: 'Google Cloud Vertex AI',
+                rate: '参考 2.1—刀',
+                meaning: '托管在 Google Cloud 企业级平台 Vertex AI（简称 VT）上的 Gemini API 渠道，稳定性与合规性通常优于普通个人渠道。',
+                note: '常与 as-gemini 并列报价对比。',
+                tags: ['企业云', 'Gemini']
+            },
+            {
+                id: 'def-16',
+                term: 'as-gemini',
+                category: 'Google (Gemini)',
+                platform: 'Google AI Studio',
+                rate: '参考 2.3—刀',
+                meaning: '走 Google AI Studio（简称 AS）开发者平台渠道的 Gemini API，部分渠道会专门标注“稳定”以区分易限流的普通 Key。',
+                note: '常见描述：“as-gemini稳定 2.3—刀”。',
+                tags: ['Gemini', '稳定']
+            },
+            {
+                id: 'def-17',
+                term: 'gemini anti',
+                category: 'Google (Gemini)',
+                platform: 'Google Gemini 反代/中转分组',
+                rate: '参考 1.1—刀',
+                meaning: '圈内对特定 Gemini 反代或中转通道的称呼（常见于第三方中转站的模型分组命名）。“中转无管理”指无复杂后台管控或人工干预。',
+                note: '常见描述：“gemini anti 中转无管理保真可溯源 1.1—刀”。',
+                tags: ['反代', '保真可溯源', 'Gemini']
+            }
+        ];
+
+        /**
+         * ==========================================
+         * 2. 应用状态与工具函数
+         * ==========================================
+         */
+        let entries = [];
+        let state = {
+            query: '',
+            category: '全部',
+            tag: ''
+        };
+        let confirmCallback = null;
+
+        // 分类对应的徽章颜色样式
+        const CATEGORY_BADGE_MAP = {
+            'Anthropic (Claude)': 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800/60',
+            'OpenAI (GPT/Codex)': 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/60',
+            'Google (Gemini)': 'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800/60',
+            'Amazon AWS': 'bg-orange-50 text-orange-700 border-orange-200 dark:bg-orange-950/50 dark:text-orange-300 dark:border-orange-800/60',
+            'Microsoft Azure': 'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/50 dark:text-blue-300 dark:border-blue-800/60',
+            '计费与风控通用术语': 'bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800/60'
+        };
+
+        // HTML 转义，防止 XSS
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        // 正则特殊字符转义
+        function escapeRegExp(str) {
+            return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }
+
+        // 高亮匹配关键词
+        function highlightText(text, query) {
+            const safeText = escapeHtml(text || '');
+            const trimmed = (query || '').trim();
+            if (!trimmed) return safeText;
+            const regex = new RegExp(`(${escapeRegExp(trimmed)})`, 'gi');
+            return safeText.replace(regex, '<mark>$1</mark>');
+        }
+
+        // Toast 提示
+        let toastTimer = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastText = document.getElementById('toastText');
+            toastText.textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-2');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-2');
+            }, 2200);
+        }
+
+        // 复制文本到剪贴板 (兼容 iFrame 环境)
+        function copyToClipboard(text, successMsg = '已复制到剪贴板') {
+            try {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+                const ok = document.execCommand('copy');
+                document.body.removeChild(textarea);
+                if (ok) {
+                    showToast(successMsg);
+                } else {
+                    showToast('复制失败，请手动选择复制');
+                }
+            } catch (err) {
+                showToast('复制失败，请手动选择复制');
+            }
+        }
+
+        // 自定义确认弹窗
+        function openConfirm(title, message, onConfirm, okText = '确认') {
+            document.getElementById('confirmTitle').textContent = title;
+            document.getElementById('confirmMessage').textContent = message;
+            document.getElementById('confirmOkBtn').textContent = okText;
+            confirmCallback = onConfirm;
+            document.getElementById('confirmModal').classList.remove('hidden');
+        }
+
+        function closeConfirm() {
+            document.getElementById('confirmModal').classList.add('hidden');
+            confirmCallback = null;
+        }
+
+        /**
+         * ==========================================
+         * 3. 数据持久化 (localStorage)
+         * ==========================================
+         */
+        function loadEntries() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        entries = parsed;
+                        return;
+                    }
+                }
+            } catch (e) {
+                console.warn('读取本地词库失败，使用默认词库:', e);
+            }
+            entries = JSON.parse(JSON.stringify(DEFAULT_ENTRIES));
+            saveEntries();
+        }
+
+        function saveEntries() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+            } catch (e) {
+                showToast('本地存储空间不足，请导出备份');
+            }
+        }
+
+        /**
+         * ==========================================
+         * 4. 主题切换逻辑
+         * ==========================================
+         */
+        function initTheme() {
+            try {
+                const saved = localStorage.getItem(THEME_KEY);
+                if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                    document.documentElement.classList.add('dark');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                }
+            } catch (e) {
+                // 忽略
+            }
+        }
+
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            try {
+                localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+            } catch (e) {
+                // 忽略
+            }
+        }
+
+        /**
+         * ==========================================
+         * 5. 渲染筛选栏与词条卡片
+         * ==========================================
+         */
+        function renderCategoryBar() {
+            const bar = document.getElementById('categoryBar');
+            bar.innerHTML = CATEGORIES.map(cat => {
+                const active = state.category === cat;
+                const count = cat === '全部'
+                    ? entries.length
+                    : entries.filter(e => e.category === cat).length;
+
+                return `
+                    <button data-category="${escapeHtml(cat)}"
+                        class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all border ${
+                            active
+                                ? 'bg-slate-900 text-white border-slate-900 dark:bg-indigo-600 dark:text-white dark:border-indigo-600 shadow-sm'
+                                : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100 dark:bg-slate-900 dark:text-slate-300 dark:border-slate-800 dark:hover:bg-slate-800'
+                        }">
+                        <span>${escapeHtml(cat)}</span>
+                        <span class="text-[11px] ${active ? 'text-slate-300 dark:text-indigo-200' : 'text-slate-400 dark:text-slate-500'}">${count}</span>
+                    </button>
+                `;
+            }).join('');
+
+            bar.querySelectorAll('button[data-category]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.category = btn.getAttribute('data-category');
+                    renderAll();
+                });
+            });
+        }
+
+        function renderTagBar() {
+            const bar = document.getElementById('tagBar');
+            const labelHtml = `<span class="text-xs font-medium text-slate-400 dark:text-slate-500 mr-1">特征筛选：</span>`;
+            const buttonsHtml = QUICK_TAGS.map(tag => {
+                const active = state.tag === tag;
+                return `
+                    <button data-tag="${escapeHtml(tag)}"
+                        class="px-2.5 py-1 rounded-lg text-xs font-medium transition-colors border ${
+                            active
+                                ? 'bg-indigo-50 text-indigo-700 border-indigo-300 dark:bg-indigo-950/70 dark:text-indigo-300 dark:border-indigo-700'
+                                : 'bg-transparent text-slate-500 border-slate-200/80 hover:border-slate-300 hover:text-slate-700 dark:text-slate-400 dark:border-slate-800 dark:hover:border-slate-700 dark:hover:text-slate-200'
+                        }">
+                        #${escapeHtml(tag)}
+                    </button>
+                `;
+            }).join('');
+            bar.innerHTML = labelHtml + buttonsHtml;
+
+            bar.querySelectorAll('button[data-tag]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const clickedTag = btn.getAttribute('data-tag');
+                    state.tag = state.tag === clickedTag ? '' : clickedTag;
+                    renderAll();
+                });
+            });
+        }
+
+        function getFilteredEntries() {
+            const q = state.query.trim().toLowerCase();
+            return entries.filter(item => {
+                // 分类匹配
+                if (state.category !== '全部' && item.category !== state.category) {
+                    return false;
+                }
+                // 标签匹配
+                if (state.tag) {
+                    const hasTag = (item.tags || []).some(t => t.toLowerCase().includes(state.tag.toLowerCase()));
+                    if (!hasTag) return false;
+                }
+                // 关键词全局模糊匹配
+                if (q) {
+                    const haystack = [
+                        item.term,
+                        item.category,
+                        item.platform,
+                        item.meaning,
+                        item.note,
+                        item.rate,
+                        (item.tags || []).join(' ')
+                    ].join(' ').toLowerCase();
+                    return haystack.includes(q);
+                }
+                return true;
+            });
+        }
+
+        function renderCards() {
+            const grid = document.getElementById('cardsGrid');
+            const emptyState = document.getElementById('emptyState');
+            const resultSummary = document.getElementById('resultSummary');
+            const footerStats = document.getElementById('footerStats');
+            const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+            const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+            const filtered = getFilteredEntries();
+            const hasFilter = state.query.trim() !== '' || state.category !== '全部' || state.tag !== '';
+
+            clearSearchBtn.classList.toggle('hidden', state.query.trim() === '');
+            resetFiltersBtn.classList.toggle('hidden', !hasFilter);
+
+            resultSummary.textContent = hasFilter
+                ? `筛选出 ${filtered.length} 条结果（共 ${entries.length} 条）`
+                : `共收录 ${entries.length} 条暗语`;
+            footerStats.textContent = `词库共 ${entries.length} 条记录 · 当前显示 ${filtered.length} 条`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            const q = state.query;
+
+            grid.innerHTML = filtered.map(item => {
+                const badgeClass = CATEGORY_BADGE_MAP[item.category] || 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700';
+                const tagsHtml = (item.tags || []).map(tag => `
+                    <button type="button" data-card-tag="${escapeHtml(tag)}"
+                        class="px-2 py-0.5 text-[11px] font-medium rounded-md bg-slate-100 text-slate-600 hover:bg-indigo-50 hover:text-indigo-600 dark:bg-slate-800 dark:text-slate-400 dark:hover:bg-indigo-950/60 dark:hover:text-indigo-300 transition-colors">
+                        #${highlightText(tag, q)}
+                    </button>
+                `).join('');
+
+                return `
+                    <article class="group flex flex-col bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-indigo-200 dark:hover:border-indigo-800/80 transition-all duration-200">
+                        <!-- 头部：标题与操作按钮 -->
+                        <div class="flex items-start justify-between gap-2 mb-2.5">
+                            <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug break-words">
+                                ${highlightText(item.term, q)}
+                            </h3>
+                            <div class="flex items-center gap-0.5 shrink-0 opacity-80 sm:opacity-60 group-hover:opacity-100 transition-opacity">
+                                <button data-action="copy" data-id="${escapeHtml(item.id)}" title="复制词条解释"
+                                    class="p-1.5 text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                                    </svg>
+                                </button>
+                                <button data-action="edit" data-id="${escapeHtml(item.id)}" title="编辑词条"
+                                    class="p-1.5 text-slate-400 hover:text-amber-600 dark:hover:text-amber-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                                    </svg>
+                                </button>
+                                <button data-action="delete" data-id="${escapeHtml(item.id)}" title="删除词条"
+                                    class="p-1.5 text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 所属生态徽章与参考倍率 -->
+                        <div class="flex flex-wrap items-center gap-1.5 mb-3">
+                            <span class="inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded-md border ${badgeClass}">
+                                ${highlightText(item.category, q)}
+                            </span>
+                            ${item.platform ? `
+                                <span class="text-[11px] text-slate-500 dark:text-slate-400 truncate max-w-full">
+                                    · ${highlightText(item.platform, q)}
+                                </span>
+                            ` : ''}
+                        </div>
+
+                        <!-- 简明解释 -->
+                        <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed mb-3 flex-1">
+                            ${highlightText(item.meaning, q)}
+                        </p>
+
+                        <!-- 备注/避坑提示 -->
+                        ${item.note ? `
+                            <div class="mb-3 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                                <span class="font-semibold text-slate-600 dark:text-slate-300">备注：</span>${highlightText(item.note, q)}
+                            </div>
+                        ` : ''}
+
+                        <!-- 底部：参考倍率与标签 -->
+                        <div class="pt-3 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex flex-wrap gap-1.5">
+                                ${tagsHtml}
+                            </div>
+                            ${item.rate ? `
+                                <span class="shrink-0 px-2 py-0.5 text-[11px] font-semibold rounded-md bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+                                    ${highlightText(item.rate, q)}
+                                </span>
+                            ` : ''}
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            // 绑定卡片内标签点击事件
+            grid.querySelectorAll('button[data-card-tag]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const t = btn.getAttribute('data-card-tag');
+                    state.tag = state.tag === t ? '' : t;
+                    renderAll();
+                });
+            });
+
+            // 绑定复制、编辑、删除事件
+            grid.querySelectorAll('button[data-action]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const action = btn.getAttribute('data-action');
+                    const id = btn.getAttribute('data-id');
+                    const item = entries.find(e => e.id === id);
+                    if (!item) return;
+
+                    if (action === 'copy') {
+                        const text = [
+                            `【${item.term}】`,
+                            `所属平台：${item.category}${item.platform ? ' · ' + item.platform : ''}`,
+                            `解释：${item.meaning}`,
+                            item.rate ? `参考倍率：${item.rate}` : '',
+                            item.note ? `备注：${item.note}` : ''
+                        ].filter(Boolean).join('\n');
+                        copyToClipboard(text, `已复制「${item.term}」`);
+                    } else if (action === 'edit') {
+                        openModal(item);
+                    } else if (action === 'delete') {
+                        openConfirm(
+                            '删除暗语',
+                            `确定要删除「${item.term}」吗？此操作无法撤销。`,
+                            () => {
+                                entries = entries.filter(e => e.id !== id);
+                                saveEntries();
+                                renderAll();
+                                showToast('已删除词条');
+                            },
+                            '删除'
+                        );
+                    }
+                });
+            });
+        }
+
+        function renderAll() {
+            renderCategoryBar();
+            renderTagBar();
+            renderCards();
+        }
+
+        /**
+         * ==========================================
+         * 6. 新增 / 编辑弹窗逻辑
+         * ==========================================
+         */
+        function openModal(item = null, prefillTerm = '') {
+            const modal = document.getElementById('entryModal');
+            const title = document.getElementById('modalTitle');
+            document.getElementById('entryId').value = item ? item.id : '';
+            document.getElementById('fieldTerm').value = item ? item.term : prefillTerm;
+            document.getElementById('fieldCategory').value = item ? item.category : '计费与风控通用术语';
+            document.getElementById('fieldRate').value = item ? (item.rate || '') : '';
+            document.getElementById('fieldPlatform').value = item ? (item.platform || '') : '';
+            document.getElementById('fieldMeaning').value = item ? item.meaning : '';
+            document.getElementById('fieldNote').value = item ? (item.note || '') : '';
+            document.getElementById('fieldTags').value = item ? (item.tags || []).join(', ') : '';
+
+            title.textContent = item ? '编辑暗语词条' : '新增暗语词条';
+            modal.classList.remove('hidden');
+            setTimeout(() => document.getElementById('fieldTerm').focus(), 60);
+        }
+
+        function closeModal() {
+            document.getElementById('entryModal').classList.add('hidden');
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const id = document.getElementById('entryId').value.trim();
+            const term = document.getElementById('fieldTerm').value.trim();
+            const category = document.getElementById('fieldCategory').value;
+            const rate = document.getElementById('fieldRate').value.trim();
+            const platform = document.getElementById('fieldPlatform').value.trim();
+            const meaning = document.getElementById('fieldMeaning').value.trim();
+            const note = document.getElementById('fieldNote').value.trim();
+            const tagsRaw = document.getElementById('fieldTags').value;
+
+            const tags = tagsRaw
+                .split(/[,，]/)
+                .map(t => t.trim())
+                .filter(Boolean);
+
+            if (!term || !meaning) {
+                showToast('请填写暗语名称和简明解释');
+                return;
+            }
+
+            if (id) {
+                const idx = entries.findIndex(item => item.id === id);
+                if (idx !== -1) {
+                    entries[idx] = { ...entries[idx], term, category, rate, platform, meaning, note, tags };
+                }
+                showToast(`已更新「${term}」`);
+            } else {
+                const newEntry = {
+                    id: 'custom-' + Date.now(),
+                    term,
+                    category,
+                    rate,
+                    platform,
+                    meaning,
+                    note,
+                    tags
+                };
+                entries.unshift(newEntry);
+                showToast(`已收录「${term}」`);
+            }
+
+            saveEntries();
+            closeModal();
+            renderAll();
+        }
+
+        /**
+         * ==========================================
+         * 7. 导入 / 导出 JSON 备份与重置
+         * ==========================================
+         */
+        function exportJson() {
+            const dataStr = JSON.stringify(entries, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            const date = new Date().toISOString().slice(0, 10);
+            a.href = url;
+            a.download = `ai-slang-dictionary-${date}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('已导出 JSON 备份文件');
+        }
+
+        function importJson(file) {
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (!Array.isArray(parsed)) {
+                        showToast('导入失败：JSON 格式不正确');
+                        return;
+                    }
+                    const valid = parsed.filter(item => item && item.term && item.meaning);
+                    if (valid.length === 0) {
+                        showToast('导入失败：未找到有效词条');
+                        return;
+                    }
+                    openConfirm(
+                        '导入 JSON 备份',
+                        `检测到 ${valid.length} 条有效词条。导入将覆盖当前词库，是否继续？`,
+                        () => {
+                            entries = valid.map((item, i) => ({
+                                id: item.id || ('imp-' + Date.now() + '-' + i),
+                                term: String(item.term),
+                                category: item.category || '计费与风控通用术语',
+                                platform: item.platform || '',
+                                rate: item.rate || '',
+                                meaning: String(item.meaning),
+                                note: item.note || '',
+                                tags: Array.isArray(item.tags) ? item.tags : []
+                            }));
+                            saveEntries();
+                            renderAll();
+                            showToast(`成功导入 ${entries.length} 条暗语`);
+                        },
+                        '确认导入'
+                    );
+                } catch (err) {
+                    showToast('解析 JSON 失败，请检查文件');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function confirmReset() {
+            openConfirm(
+                '恢复默认词库',
+                '此操作将覆盖您当前的自定义修改，并恢复为最初预置的 17 条默认暗语词库。是否继续？',
+                () => {
+                    entries = JSON.parse(JSON.stringify(DEFAULT_ENTRIES));
+                    state.category = '全部';
+                    state.tag = '';
+                    state.query = '';
+                    document.getElementById('searchInput').value = '';
+                    saveEntries();
+                    renderAll();
+                    showToast('已恢复默认词库');
+                },
+                '恢复默认'
+            );
+        }
+
+        /**
+         * ==========================================
+         * 8. 事件绑定与初始化
+         * ==========================================
+         */
+        window.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            loadEntries();
+            renderAll();
+
+            const searchInput = document.getElementById('searchInput');
+
+            // 实时搜索
+            searchInput.addEventListener('input', (e) => {
+                state.query = e.target.value;
+                renderCards();
+            });
+
+            // 清空搜索
+            document.getElementById('clearSearchBtn').addEventListener('click', () => {
+                state.query = '';
+                searchInput.value = '';
+                searchInput.focus();
+                renderCards();
+            });
+
+            // 清除所有筛选
+            document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+                state.query = '';
+                state.category = '全部';
+                state.tag = '';
+                searchInput.value = '';
+                renderAll();
+            });
+
+            // 全局快捷键：/ 或 Ctrl+K 聚焦搜索框，Esc 清空或关闭弹窗
+            document.addEventListener('keydown', (e) => {
+                const entryModalOpen = !document.getElementById('entryModal').classList.contains('hidden');
+                const confirmModalOpen = !document.getElementById('confirmModal').classList.contains('hidden');
+
+                if (e.key === 'Escape') {
+                    if (confirmModalOpen) {
+                        closeConfirm();
+                    } else if (entryModalOpen) {
+                        closeModal();
+                    } else if (state.query !== '') {
+                        state.query = '';
+                        searchInput.value = '';
+                        renderCards();
+                    }
+                    return;
+                }
+
+                if (entryModalOpen || confirmModalOpen) return;
+
+                if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+                    e.preventDefault();
+                    searchInput.focus();
+                    searchInput.select();
+                } else if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+                    e.preventDefault();
+                    searchInput.focus();
+                }
+            });
+
+            // 主题切换
+            document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+
+            // 弹窗控制
+            document.getElementById('addBtn').addEventListener('click', () => openModal());
+            document.getElementById('emptyAddBtn').addEventListener('click', () => openModal(null, state.query.trim()));
+            document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+            document.getElementById('cancelModalBtn').addEventListener('click', closeModal);
+            document.getElementById('entryForm').addEventListener('submit', handleFormSubmit);
+
+            // 点击弹窗遮罩关闭
+            document.getElementById('entryModal').addEventListener('click', (e) => {
+                if (e.target.id === 'entryModal') closeModal();
+            });
+            document.getElementById('confirmModal').addEventListener('click', (e) => {
+                if (e.target.id === 'confirmModal') closeConfirm();
+            });
+
+            // 确认框按钮
+            document.getElementById('confirmCancelBtn').addEventListener('click', closeConfirm);
+            document.getElementById('confirmOkBtn').addEventListener('click', () => {
+                if (typeof confirmCallback === 'function') {
+                    confirmCallback();
+                }
+                closeConfirm();
+            });
+
+            // 导入 / 导出 / 重置（桌面端）
+            document.getElementById('exportBtn').addEventListener('click', exportJson);
+            document.getElementById('importInput').addEventListener('change', (e) => {
+                importJson(e.target.files[0]);
+                e.target.value = '';
+            });
+            document.getElementById('resetBtn').addEventListener('click', confirmReset);
+
+            // 移动端数据管理菜单
+            document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+                document.getElementById('mobileMenu').classList.toggle('hidden');
+            });
+            document.getElementById('exportBtnMobile').addEventListener('click', exportJson);
+            document.getElementById('importInputMobile').addEventListener('change', (e) => {
+                importJson(e.target.files[0]);
+                e.target.value = '';
+            });
+            document.getElementById('resetBtnMobile').addEventListener('click', confirmReset);
+        });
+    </script>
+</body>
+</html>
