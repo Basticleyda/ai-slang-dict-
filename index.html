@@ -436,6 +436,94 @@
       color: var(--text);
       font-weight: 600;
     }
+
+    .user-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid rgba(59,130,246,0.25);
+    }
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 14px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .auth-tab {
+      border: none;
+      background: transparent;
+      padding: 7px 10px;
+      border-radius: 7px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .auth-tab.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: var(--shadow);
+    }
+    .captcha-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .captcha-canvas {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      height: 38px;
+      width: 112px;
+      flex-shrink: 0;
+      background: #f1f5f9;
+    }
+    .auth-tip {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-top: 10px;
+      line-height: 1.45;
+    }
+    .auth-error {
+      color: var(--danger);
+      font-size: 0.82rem;
+      margin-top: 6px;
+      min-height: 18px;
+    }
+
+    .auth-link-btn {
+      border: none;
+      background: transparent;
+      color: var(--primary);
+      padding: 0;
+      font-size: 0.82rem;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .auth-link-btn:hover {
+      background: transparent;
+      color: var(--primary-hover);
+    }
+    .auth-subrow {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: -6px;
+      margin-bottom: 10px;
+    }
   </style>
 </head>
 <body>
@@ -446,6 +534,7 @@
         <p>内置 81 条国内外 AI 交易、中转、开发暗语及避坑指南 · 点击词条查看二级详情页与编辑留痕</p>
       </div>
       <div class="actions">
+        <span id="userStatusArea"></span>
         <button class="btn-primary" id="addBtn">+ 新增暗语</button>
         <button id="importBtn">导入 JSON</button>
         <button id="dedupBtn" title="自动扫描并合并重复或相似词条">智能去重合并</button>
@@ -527,6 +616,58 @@
         </div>
       </div>
       <div id="detailContent"></div>
+    </div>
+  </div>
+
+
+  <!-- 注册 / 登录弹窗（用户名 + 密码 + 图形验证码） -->
+  <div class="modal-backdrop" id="authBackdrop" style="z-index:70;">
+    <div class="modal" style="max-width:420px;">
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="tabLogin">登录</button>
+        <button type="button" class="auth-tab" id="tabRegister">注册</button>
+      </div>
+      <form id="authForm">
+        <div class="form-group">
+          <label>用户名 *</label>
+          <input type="text" id="authUsername" required minlength="2" maxlength="20" placeholder="请输入 2~20 位用户名" autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label>密码 *</label>
+          <input type="password" id="authPassword" required minlength="4" placeholder="请输入至少 4 位密码" autocomplete="current-password">
+        </div>
+        <div class="form-group" id="confirmPwdGroup" style="display:none;">
+          <label>确认密码 *</label>
+          <input type="password" id="authConfirmPassword" minlength="4" placeholder="请再次输入密码" autocomplete="new-password">
+        </div>
+        <div class="form-group" id="newPwdGroup" style="display:none;">
+          <label>新密码 *</label>
+          <input type="password" id="authNewPassword" minlength="4" placeholder="请输入至少 4 位新密码" autocomplete="new-password">
+        </div>
+        <div class="form-group" id="confirmNewPwdGroup" style="display:none;">
+          <label>确认新密码 *</label>
+          <input type="password" id="authConfirmNewPassword" minlength="4" placeholder="请再次输入新密码" autocomplete="new-password">
+        </div>
+        <div class="auth-subrow" id="forgotRow">
+          <button type="button" class="auth-link-btn" id="forgotPwdBtn">忘记密码？点此重置</button>
+          <button type="button" class="auth-link-btn" id="backToLoginBtn" style="display:none;">返回登录</button>
+        </div>
+        <div class="form-group">
+          <label>验证码 * <span style="font-weight:400;color:var(--text-muted);">（点击图片可刷新）</span></label>
+          <div class="captcha-row">
+            <input type="text" id="authCaptcha" required maxlength="6" placeholder="输入右侧字符" style="flex:1;">
+            <canvas id="captchaCanvas" class="captcha-canvas" width="112" height="38" title="点击刷新验证码"></canvas>
+          </div>
+        </div>
+        <div class="auth-error" id="authError"></div>
+        <div class="modal-actions">
+          <button type="button" id="authCancelBtn">取消</button>
+          <button type="submit" class="btn-primary" id="authSubmitBtn">立即登录</button>
+        </div>
+        <div class="auth-tip">
+          说明：当前网站为 GitHub Pages 纯静态前端，账号与密码（经 SHA-256 哈希处理）保存在<b>当前浏览器本地</b>，仅用于本机身份识别与编辑自动署名留痕。换设备或清空缓存需重新注册，或后期接入云端数据库实现多端账号同步。
+        </div>
+      </form>
     </div>
   </div>
 
@@ -2165,7 +2306,8 @@
       document.getElementById('modalTitle').textContent = '新增暗语';
       form.reset();
       document.getElementById('entryId').value = '';
-      document.getElementById('editorInput').value = localStorage.getItem(CURRENT_EDITOR_KEY) || '';
+      const curU = getCurrentUser();
+      document.getElementById('editorInput').value = (curU && curU.username) || localStorage.getItem(CURRENT_EDITOR_KEY) || '';
       modal.classList.add('open');
     };
 
@@ -2180,7 +2322,8 @@
       document.getElementById('meaningInput').value = item.meaning || '';
       document.getElementById('noteInput').value = item.note || '';
       document.getElementById('tagsInput').value = (item.tags || []).join(', ');
-      document.getElementById('editorInput').value = localStorage.getItem(CURRENT_EDITOR_KEY) || '';
+      const curU = getCurrentUser();
+      document.getElementById('editorInput').value = (curU && curU.username) || localStorage.getItem(CURRENT_EDITOR_KEY) || '';
       modal.classList.add('open');
     };
 
@@ -2308,6 +2451,254 @@
     document.getElementById('searchInput').oninput = render;
     document.getElementById('categoryFilter').onchange = render;
     document.getElementById('platformFilter').onchange = render;
+
+
+    // === 简易注册与登录（用户名 + 密码 + 图形验证码，纯前端 localStorage） ===
+    const USERS_KEY = 'ai_slang_users_v1';
+    const SESSION_KEY = 'ai_slang_current_user_v1';
+    let authMode = 'login'; // 'login' | 'register' | 'reset'
+    let currentCaptchaCode = '';
+
+    function getUsers() {
+      try {
+        const raw = localStorage.getItem(USERS_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) { return []; }
+    }
+
+    function saveUsers(list) {
+      localStorage.setItem(USERS_KEY, JSON.stringify(list));
+    }
+
+    function getCurrentUser() {
+      try {
+        const raw = localStorage.getItem(SESSION_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) { return null; }
+    }
+
+    function setCurrentUser(user) {
+      if (user) {
+        localStorage.setItem(SESSION_KEY, JSON.stringify(user));
+        localStorage.setItem(CURRENT_EDITOR_KEY, user.username);
+      } else {
+        localStorage.removeItem(SESSION_KEY);
+      }
+      renderUserStatus();
+    }
+
+    async function hashPassword(pwd, salt) {
+      const text = salt + ':' + pwd;
+      if (window.crypto && window.crypto.subtle) {
+        const data = new TextEncoder().encode(text);
+        const buf = await crypto.subtle.digest('SHA-256', data);
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+      // Fallback simple hash if crypto.subtle unavailable
+      let h = 0;
+      for (let i = 0; i < text.length; i++) {
+        h = ((h << 5) - h) + text.charCodeAt(i);
+        h |= 0;
+      }
+      return 'fb_' + Math.abs(h).toString(16);
+    }
+
+    function generateCaptcha() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let code = '';
+      for (let i = 0; i < 4; i++) {
+        code += chars[Math.floor(Math.random() * chars.length)];
+      }
+      currentCaptchaCode = code;
+      const canvas = document.getElementById('captchaCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Background
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Noise lines
+      for (let i = 0; i < 4; i++) {
+        ctx.strokeStyle = `rgba(${Math.floor(Math.random()*140)}, ${Math.floor(Math.random()*140)}, ${Math.floor(Math.random()*180)}, 0.45)`;
+        ctx.beginPath();
+        ctx.moveTo(Math.random() * canvas.width, Math.random() * canvas.height);
+        ctx.lineTo(Math.random() * canvas.width, Math.random() * canvas.height);
+        ctx.stroke();
+      }
+
+      // Noise dots
+      for (let i = 0; i < 20; i++) {
+        ctx.fillStyle = `rgba(${Math.floor(Math.random()*180)}, ${Math.floor(Math.random()*180)}, ${Math.floor(Math.random()*180)}, 0.5)`;
+        ctx.beginPath();
+        ctx.arc(Math.random() * canvas.width, Math.random() * canvas.height, 1.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Draw characters
+      ctx.font = 'bold 22px monospace';
+      ctx.textBaseline = 'middle';
+      for (let i = 0; i < code.length; i++) {
+        ctx.save();
+        const x = 18 + i * 24;
+        const y = canvas.height / 2 + (Math.random() * 6 - 3);
+        ctx.translate(x, y);
+        ctx.rotate((Math.random() - 0.5) * 0.35);
+        ctx.fillStyle = `rgb(${20 + Math.floor(Math.random()*80)}, ${30 + Math.floor(Math.random()*80)}, ${90 + Math.floor(Math.random()*120)})`;
+        ctx.fillText(code[i], -6, 0);
+        ctx.restore();
+      }
+    }
+
+    function renderUserStatus() {
+      const area = document.getElementById('userStatusArea');
+      if (!area) return;
+      const user = getCurrentUser();
+      if (user) {
+        area.innerHTML = `<span class="user-badge" title="已登录，编辑词条将自动署名">👤 ${escapeHtml(user.username)} <button type="button" onclick="logoutUser()" style="padding:2px 6px;font-size:0.75rem;border:none;background:transparent;color:var(--text-muted);cursor:pointer;">退出</button></span>`;
+      } else {
+        area.innerHTML = `<button type="button" onclick="openAuth('login')">登录 / 注册</button>`;
+      }
+    }
+
+    window.logoutUser = () => {
+      if (!confirm('确定退出当前账号吗？')) return;
+      setCurrentUser(null);
+    };
+
+    const authBackdrop = document.getElementById('authBackdrop');
+    const authForm = document.getElementById('authForm');
+    const authError = document.getElementById('authError');
+
+    function switchAuthMode(mode) {
+      authMode = mode;
+      authError.textContent = '';
+      const isLogin = mode === 'login';
+      const isRegister = mode === 'register';
+      const isReset = mode === 'reset';
+
+      document.getElementById('tabLogin').classList.toggle('active', isLogin);
+      document.getElementById('tabRegister').classList.toggle('active', isRegister);
+
+      document.getElementById('authPassword').parentElement.style.display = isReset ? 'none' : 'block';
+      document.getElementById('authPassword').required = !isReset;
+
+      document.getElementById('confirmPwdGroup').style.display = isRegister ? 'block' : 'none';
+      document.getElementById('authConfirmPassword').required = isRegister;
+
+      document.getElementById('newPwdGroup').style.display = isReset ? 'block' : 'none';
+      document.getElementById('authNewPassword').required = isReset;
+
+      document.getElementById('confirmNewPwdGroup').style.display = isReset ? 'block' : 'none';
+      document.getElementById('authConfirmNewPassword').required = isReset;
+
+      document.getElementById('forgotPwdBtn').style.display = isLogin ? 'inline' : 'none';
+      document.getElementById('backToLoginBtn').style.display = isReset ? 'inline' : 'none';
+
+      document.getElementById('authSubmitBtn').textContent =
+        isRegister ? '立即注册' : (isReset ? '重置并登录' : '立即登录');
+
+      document.getElementById('authCaptcha').value = '';
+      generateCaptcha();
+    }
+
+    window.openAuth = (mode = 'login') => {
+      authForm.reset();
+      switchAuthMode(mode);
+      authBackdrop.classList.add('open');
+    };
+
+    document.getElementById('tabLogin').onclick = () => switchAuthMode('login');
+    document.getElementById('tabRegister').onclick = () => switchAuthMode('register');
+    document.getElementById('forgotPwdBtn').onclick = () => switchAuthMode('reset');
+    document.getElementById('backToLoginBtn').onclick = () => switchAuthMode('login');
+    document.getElementById('captchaCanvas').onclick = generateCaptcha;
+    document.getElementById('authCancelBtn').onclick = () => authBackdrop.classList.remove('open');
+    authBackdrop.onclick = (e) => { if (e.target === authBackdrop) authBackdrop.classList.remove('open'); };
+
+    authForm.onsubmit = async (e) => {
+      e.preventDefault();
+      authError.textContent = '';
+      const username = document.getElementById('authUsername').value.trim();
+      const password = document.getElementById('authPassword').value;
+      const confirmPwd = document.getElementById('authConfirmPassword').value;
+      const newPwd = document.getElementById('authNewPassword').value;
+      const confirmNewPwd = document.getElementById('authConfirmNewPassword').value;
+      const captcha = document.getElementById('authCaptcha').value.trim().toUpperCase();
+
+      if (username.length < 2) {
+        authError.textContent = '用户名至少需要 2 个字符';
+        return;
+      }
+      if (authMode !== 'reset' && password.length < 4) {
+        authError.textContent = '密码至少需要 4 位';
+        return;
+      }
+      if (authMode === 'reset' && newPwd.length < 4) {
+        authError.textContent = '新密码至少需要 4 位';
+        return;
+      }
+      if (!captcha || captcha !== currentCaptchaCode) {
+        authError.textContent = '验证码不正确，请重新输入';
+        document.getElementById('authCaptcha').value = '';
+        generateCaptcha();
+        return;
+      }
+
+      const users = getUsers();
+      if (authMode === 'register') {
+        if (password !== confirmPwd) {
+          authError.textContent = '两次输入的密码不一致';
+          return;
+        }
+        if (users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
+          authError.textContent = '该用户名已注册，请直接登录或更换用户名';
+          return;
+        }
+        const salt = 's_' + Math.random().toString(36).slice(2, 10);
+        const passwordHash = await hashPassword(password, salt);
+        users.push({ username, salt, passwordHash, createdAt: formatNow() });
+        saveUsers(users);
+        setCurrentUser({ username, loginAt: formatNow() });
+        authBackdrop.classList.remove('open');
+        alert(`注册成功！欢迎你，${username}。后续编辑词条将自动为你署名留痕。`);
+      } else if (authMode === 'reset') {
+        if (newPwd !== confirmNewPwd) {
+          authError.textContent = '两次输入的新密码不一致';
+          return;
+        }
+        const idx = users.findIndex(u => u.username.toLowerCase() === username.toLowerCase());
+        if (idx === -1) {
+          authError.textContent = '未找到该用户名，请先注册';
+          return;
+        }
+        const salt = 's_' + Math.random().toString(36).slice(2, 10);
+        const passwordHash = await hashPassword(newPwd, salt);
+        users[idx] = { ...users[idx], salt, passwordHash, updatedAt: formatNow() };
+        saveUsers(users);
+        setCurrentUser({ username: users[idx].username, loginAt: formatNow() });
+        authBackdrop.classList.remove('open');
+        alert(`密码重置成功！已为您以 ${users[idx].username} 登录。`);
+      } else {
+        const found = users.find(u => u.username.toLowerCase() === username.toLowerCase());
+        if (!found) {
+          authError.textContent = '用户名不存在，请先注册';
+          return;
+        }
+        const checkHash = await hashPassword(password, found.salt);
+        if (checkHash !== found.passwordHash) {
+          authError.textContent = '密码错误，请重试';
+          document.getElementById('authCaptcha').value = '';
+          generateCaptcha();
+          return;
+        }
+        setCurrentUser({ username: found.username, loginAt: formatNow() });
+        authBackdrop.classList.remove('open');
+      }
+    };
+
+    renderUserStatus();
 
     updateFilterOptions();
     render();
