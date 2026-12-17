@@ -524,22 +524,30 @@
       margin-top: -6px;
       margin-bottom: 10px;
     }
+
+    /* 管理员专属功能默认对访客隐藏 */
+    .admin-only {
+      display: none !important;
+    }
+    body.is-admin .admin-only {
+      display: inline-flex !important;
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <div class="title-group">
-        <h1>AI 暗语/黑话速查辞典</h1>
+        <h1 id="siteTitle" style="cursor:default;user-select:none;">AI 暗语/黑话速查辞典</h1>
         <p>内置 81 条国内外 AI 交易、中转、开发暗语及避坑指南 · 点击词条查看二级详情页与编辑留痕</p>
       </div>
       <div class="actions">
         <span id="userStatusArea"></span>
-        <button class="btn-primary" id="addBtn">+ 新增暗语</button>
-        <button id="importBtn">导入 JSON</button>
-        <button id="dedupBtn" title="自动扫描并合并重复或相似词条">智能去重合并</button>
-        <button id="exportBtn">导出 JSON</button>
-        <button id="resetBtn" title="恢复为内置的 81 条最新词库">恢复默认</button>
+        <button class="btn-primary admin-only" id="addBtn">+ 新增暗语</button>
+        <button class="admin-only" id="importBtn">导入 JSON</button>
+        <button class="admin-only" id="dedupBtn" title="自动扫描并合并重复或相似词条">智能去重合并</button>
+        <button class="admin-only" id="exportBtn">导出 JSON</button>
+        <button class="admin-only" id="resetBtn" title="恢复为内置的 81 条最新词库">恢复默认</button>
         <button id="themeBtn">切换主题</button>
         <input type="file" id="fileInput" accept=".json" style="display:none">
       </div>
@@ -2298,6 +2306,37 @@
       openEdit(id);
     };
 
+
+    // === 访客每日修改次数限制（每天 1 次，管理员不受限） ===
+    const EDIT_LIMIT_KEY = 'ai_slang_daily_edit_limit_v1';
+
+    function getTodayDateStr() {
+      const d = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+    }
+
+    function isAdminActive() {
+      return document.body.classList.contains('is-admin');
+    }
+
+    function getEditLimitKey() {
+      const user = getCurrentUser();
+      const who = (user && user.username) ? `user_${user.username.toLowerCase()}` : 'guest';
+      return `${EDIT_LIMIT_KEY}_${who}`;
+    }
+
+    function hasEditedToday() {
+      if (isAdminActive()) return false;
+      const lastDate = localStorage.getItem(getEditLimitKey());
+      return lastDate === getTodayDateStr();
+    }
+
+    function markEditedToday() {
+      if (isAdminActive()) return;
+      localStorage.setItem(getEditLimitKey(), getTodayDateStr());
+    }
+
     // Modal handlers
     const modal = document.getElementById('modalBackdrop');
     const form = document.getElementById('entryForm');
@@ -2312,6 +2351,10 @@
     };
 
     window.openEdit = (id) => {
+      if (hasEditedToday()) {
+        alert('今日修改次数已用完：普通访客每天只能修改 1 次词条，请明天再试。');
+        return;
+      }
       const item = items.find(i => i.id === id);
       if (!item) return;
       document.getElementById('modalTitle').textContent = '编辑暗语';
@@ -2345,10 +2388,16 @@
         tags: document.getElementById('tagsInput').value.split(/[,，]/).map(s => s.trim()).filter(Boolean)
       };
       if (id) {
+        if (hasEditedToday()) {
+          alert('今日修改次数已用完：普通访客每天只能修改 1 次词条，请明天再试。');
+          modal.classList.remove('open');
+          return;
+        }
         const idx = items.findIndex(i => i.id === id);
         if (idx !== -1) {
           entry.history = ensureHistory(items[idx]);
           items[idx] = recordEditHistory(entry, editorName, '修改内容');
+          markEditedToday();
         }
       } else {
         const simIdx = items.findIndex(i => isSimilarEntry(i, entry));
@@ -2485,6 +2534,60 @@
         localStorage.removeItem(SESSION_KEY);
       }
       renderUserStatus();
+
+    // === 管理员视图控制（仅自己可见） ===
+    const ADMIN_KEY = 'ai_slang_admin_mode';
+    const ADMIN_USERS = ['admin', 'basticleyda'];
+
+    function setAdminMode(enabled) {
+      document.body.classList.toggle('is-admin', !!enabled);
+      localStorage.setItem(ADMIN_KEY, enabled ? '1' : '0');
+    }
+
+    function checkInitialAdmin() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('admin') === '1') {
+        setAdminMode(true);
+        return;
+      }
+      if (params.get('admin') === '0') {
+        setAdminMode(false);
+        return;
+      }
+      const user = getCurrentUser();
+      if (user && ADMIN_USERS.includes(String(user.username || '').toLowerCase())) {
+        setAdminMode(true);
+        return;
+      }
+      if (localStorage.getItem(ADMIN_KEY) === '1') {
+        setAdminMode(true);
+      }
+    }
+
+    // 隐藏彩蛋：连续点击左上角标题 5 次切换管理员工具栏
+    let titleClickCount = 0;
+    let titleClickTimer = null;
+    const siteTitleEl = document.getElementById('siteTitle');
+    if (siteTitleEl) {
+      siteTitleEl.addEventListener('click', () => {
+        titleClickCount++;
+        clearTimeout(titleClickTimer);
+        titleClickTimer = setTimeout(() => { titleClickCount = 0; }, 1200);
+        if (titleClickCount >= 5) {
+          titleClickCount = 0;
+          const next = !document.body.classList.contains('is-admin');
+          setAdminMode(next);
+          alert(next ? '已开启管理员视图（显示管理按钮）' : '已隐藏管理员按钮（访客视图）');
+        }
+      });
+    }
+
+    checkInitialAdmin();
+
+      if (user && typeof ADMIN_USERS !== 'undefined' && ADMIN_USERS.includes(String(user.username || '').toLowerCase())) {
+        document.body.classList.add('is-admin');
+        localStorage.setItem('ai_slang_admin_mode', '1');
+      }
     }
 
     async function hashPassword(pwd, salt) {
@@ -2699,6 +2802,56 @@
     };
 
     renderUserStatus();
+
+    // === 管理员视图控制（仅自己可见） ===
+    const ADMIN_KEY = 'ai_slang_admin_mode';
+    const ADMIN_USERS = ['admin', 'basticleyda'];
+
+    function setAdminMode(enabled) {
+      document.body.classList.toggle('is-admin', !!enabled);
+      localStorage.setItem(ADMIN_KEY, enabled ? '1' : '0');
+    }
+
+    function checkInitialAdmin() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('admin') === '1') {
+        setAdminMode(true);
+        return;
+      }
+      if (params.get('admin') === '0') {
+        setAdminMode(false);
+        return;
+      }
+      const user = getCurrentUser();
+      if (user && ADMIN_USERS.includes(String(user.username || '').toLowerCase())) {
+        setAdminMode(true);
+        return;
+      }
+      if (localStorage.getItem(ADMIN_KEY) === '1') {
+        setAdminMode(true);
+      }
+    }
+
+    // 隐藏彩蛋：连续点击左上角标题 5 次切换管理员工具栏
+    let titleClickCount = 0;
+    let titleClickTimer = null;
+    const siteTitleEl = document.getElementById('siteTitle');
+    if (siteTitleEl) {
+      siteTitleEl.addEventListener('click', () => {
+        titleClickCount++;
+        clearTimeout(titleClickTimer);
+        titleClickTimer = setTimeout(() => { titleClickCount = 0; }, 1200);
+        if (titleClickCount >= 5) {
+          titleClickCount = 0;
+          const next = !document.body.classList.contains('is-admin');
+          setAdminMode(next);
+          alert(next ? '已开启管理员视图（显示管理按钮）' : '已隐藏管理员按钮（访客视图）');
+        }
+      });
+    }
+
+    checkInitialAdmin();
+
 
     updateFilterOptions();
     render();
