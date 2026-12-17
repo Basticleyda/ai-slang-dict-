@@ -1,1210 +1,1919 @@
 <!DOCTYPE html>
-<html lang="zh-CN" class="light">
+<html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI 暗语/黑话速查辞典</title>
-    <!-- 引入 Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- 配置 Tailwind 深色模式与字体 -->
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', '"Helvetica Neue"', 'Arial', '"Noto Sans"', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-    <!-- 引入 Google Fonts Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        /* 自定义滚动条与高亮样式 */
-        mark {
-            background-color: #fef08a;
-            color: #1e293b;
-            padding: 0 2px;
-            border-radius: 3px;
-            font-weight: 500;
-        }
-        .dark mark {
-            background-color: #854d0e;
-            color: #fef08a;
-        }
-        /* 隐藏筛选栏横向滚动条但保持可滚动 */
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-        /* 弹窗动画 */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: scale(0.97); }
-            to { opacity: 1; transform: scale(1); }
-        }
-        .modal-animate {
-            animation: fadeIn 0.16s ease-out forwards;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 暗语/黑话速查辞典（81条·含避坑指南）</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-hover: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --tag-bg: #f1f5f9;
+      --tag-text: #334155;
+      --note-bg: #fffbeb;
+      --note-border: #fcd34d;
+      --note-text: #92400e;
+      --danger: #dc2626;
+      --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+      --radius: 12px;
+    }
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-hover: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59,130,246,0.15);
+      --tag-bg: #334155;
+      --tag-text: #e2e8f0;
+      --note-bg: rgba(245,158,11,0.12);
+      --note-border: rgba(245,158,11,0.4);
+      --note-text: #fde68a;
+      --shadow: 0 1px 3px rgba(0,0,0,0.3);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      transition: background 0.2s, color 0.2s;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .title-group h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .title-group p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    button, .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: all 0.15s;
+    }
+    button:hover {
+      background: var(--surface-hover);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+    .btn-danger {
+      color: var(--danger);
+      border-color: transparent;
+      background: transparent;
+      padding: 4px 8px;
+      font-size: 0.8rem;
+    }
+    .btn-danger:hover {
+      background: rgba(220,38,38,0.1);
+    }
+    .search-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .search-box {
+      position: relative;
+      margin-bottom: 12px;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+    }
+    .search-box input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .filter-selects {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    select {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.875rem;
+    }
+    .stats {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.12s, border-color 0.12s;
+    }
+    .card:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .term {
+      font-size: 1.05rem;
+      font-weight: 700;
+      word-break: break-word;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.75rem;
+    }
+    .badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+    .badge-platform {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .badge-category {
+      background: var(--tag-bg);
+      color: var(--tag-text);
+    }
+    .meaning {
+      font-size: 0.92rem;
+      color: var(--text);
+      white-space: pre-wrap;
+    }
+    .note-box {
+      background: var(--note-bg);
+      border: 1px solid var(--note-border);
+      color: var(--note-text);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+    .tag {
+      font-size: 0.75rem;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--tag-bg);
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .tag:hover {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .card-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+      border-top: 1px dashed var(--border);
+      padding-top: 8px;
+    }
+    mark {
+      background: #fef08a;
+      color: #0f172a;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+    .empty {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--text-muted);
+      grid-column: 1 / -1;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 520px;
+      padding: 20px;
+      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2);
+    }
+    .modal h2 { font-size: 1.15rem; margin-bottom: 14px; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .form-group textarea { min-height: 76px; resize: vertical; }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200 antialiased">
-
-    <!-- 顶部导航栏 -->
-    <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-            <!-- 左侧 Logo 与标题 -->
-            <div class="flex items-center gap-2.5 min-w-0">
-                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white shadow-sm shrink-0">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
-                    </svg>
-                </div>
-                <div class="truncate">
-                    <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white truncate">AI 暗语速查辞典</h1>
-                    <p class="hidden sm:block text-xs text-slate-500 dark:text-slate-400">个人本地词库 · 即时搜索 · 自动保存</p>
-                </div>
-            </div>
-
-            <!-- 右侧操作按钮组 -->
-            <div class="flex items-center gap-2 shrink-0">
-                <!-- 导入导出下拉/按钮组 -->
-                <div class="hidden md:flex items-center gap-1.5 mr-1">
-                    <button id="exportBtn" title="导出 JSON 备份" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg transition-colors">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-                        </svg>
-                        导出
-                    </button>
-                    <label title="导入 JSON 备份" class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg transition-colors">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
-                        </svg>
-                        导入
-                        <input id="importInput" type="file" accept=".json" class="hidden">
-                    </label>
-                    <button id="resetBtn" title="恢复默认词库" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/50 dark:hover:text-rose-400 rounded-lg transition-colors">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
-                        </svg>
-                        重置
-                    </button>
-                </div>
-
-                <!-- 移动端菜单按钮（用于导入/导出/重置） -->
-                <button id="mobileMenuBtn" class="md:hidden p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors" aria-label="数据管理">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v.01M12 12v.01M12 18v.01"/>
-                    </svg>
-                </button>
-
-                <!-- 深浅色切换按钮 -->
-                <button id="themeToggle" class="p-2 text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg transition-colors" aria-label="切换深色模式" title="切换深色/浅色主题">
-                    <!-- 太阳图标 (深色模式下显示) -->
-                    <svg id="sunIcon" class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
-                    </svg>
-                    <!-- 月亮图标 (浅色模式下显示) -->
-                    <svg id="moonIcon" class="w-5 h-5 block dark:hidden text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
-                    </svg>
-                </button>
-
-                <!-- 新增暗语主按钮 -->
-                <button id="addBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 rounded-xl shadow-sm transition-colors">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
-                    </svg>
-                    <span>新增暗语</span>
-                </button>
-            </div>
-        </div>
-
-        <!-- 移动端数据管理抽屉 -->
-        <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-2.5 flex items-center justify-around gap-2">
-            <button id="exportBtnMobile" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 rounded-lg">
-                导出 JSON
-            </button>
-            <label class="flex-1 cursor-pointer inline-flex items-center justify-center gap-1.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 rounded-lg">
-                导入 JSON
-                <input id="importInputMobile" type="file" accept=".json" class="hidden">
-            </label>
-            <button id="resetBtnMobile" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2 text-xs font-medium text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 rounded-lg">
-                恢复默认
-            </button>
-        </div>
+<body>
+  <div class="container">
+    <header>
+      <div class="title-group">
+        <h1>AI 暗语/黑话速查辞典</h1>
+        <p>内置 81 条国内外 AI 交易、中转、开发暗语及具体避坑指南 · 支持即时搜索与本地维护</p>
+      </div>
+      <div class="actions">
+        <button class="btn-primary" id="addBtn">+ 新增暗语</button>
+        <button id="importBtn">导入 JSON</button>
+        <button id="exportBtn">导出 JSON</button>
+        <button id="resetBtn" title="恢复为内置的 81 条最新词库">恢复默认</button>
+        <button id="themeBtn">切换主题</button>
+        <input type="file" id="fileInput" accept=".json" style="display:none">
+      </div>
     </header>
 
-    <!-- 主体内容区 -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-
-        <!-- 搜索框区域 -->
-        <section class="max-w-3xl mx-auto mb-6">
-            <div class="relative group">
-                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                    <svg class="w-5 h-5 text-slate-400 group-focus-within:text-indigo-500 transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-                    </svg>
-                </div>
-                <input
-                    id="searchInput"
-                    type="text"
-                    placeholder="搜索暗语、平台、厂商、解释或标签... (按 / 或 Ctrl+K 聚焦)"
-                    autocomplete="off"
-                    class="w-full pl-11 pr-24 py-3.5 text-sm sm:text-base bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 transition-all"
-                >
-                <!-- 清除按钮与快捷键提示 -->
-                <div class="absolute inset-y-0 right-0 pr-3 flex items-center gap-1.5">
-                    <button id="clearSearchBtn" class="hidden p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" title="清空搜索 (Esc)">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-                        </svg>
-                    </button>
-                    <kbd class="hidden sm:inline-flex items-center px-2 py-1 text-[11px] font-medium text-slate-400 dark:text-slate-500 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-md">
-                        /
-                    </kbd>
-                </div>
-            </div>
-        </section>
-
-        <!-- 分类与标签筛选栏 -->
-        <section class="mb-6 space-y-3">
-            <!-- 平台分类筛选 -->
-            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="categoryBar">
-                <!-- 由 JS 动态渲染 -->
-            </div>
-
-            <!-- 特征标签筛选 -->
-            <div class="flex flex-wrap items-center gap-1.5" id="tagBar">
-                <span class="text-xs font-medium text-slate-400 dark:text-slate-500 mr-1">常用标签：</span>
-                <!-- 由 JS 动态渲染 -->
-            </div>
-        </section>
-
-        <!-- 结果状态条 -->
-        <div class="flex items-center justify-between mb-4 text-xs text-slate-500 dark:text-slate-400">
-            <div id="resultSummary">正在加载词库...</div>
-            <button id="resetFiltersBtn" class="hidden text-indigo-600 dark:text-indigo-400 hover:underline font-medium">
-                清除所有筛选
-            </button>
+    <section class="search-panel">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="搜索暗语、解释、避坑提示、平台或标签（例如：拼车、awsb、官转、0注入）...">
+      </div>
+      <div class="filters">
+        <div class="filter-selects">
+          <select id="categoryFilter"><option value="">全部分类</option></select>
+          <select id="platformFilter"><option value="">全部平台/来源</option></select>
         </div>
+        <div class="stats" id="stats">共 0 条</div>
+      </div>
+    </section>
 
-        <!-- 卡片网格 -->
-        <section id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-            <!-- 词条卡片由 JS 动态渲染 -->
-        </section>
+    <main class="grid" id="grid"></main>
+  </div>
 
-        <!-- 空状态提示 -->
-        <div id="emptyState" class="hidden py-16 text-center">
-            <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-slate-100 dark:bg-slate-800/80 flex items-center justify-center text-slate-400">
-                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
-                </svg>
-            </div>
-            <h3 class="text-base font-semibold text-slate-800 dark:text-slate-200 mb-1">没有找到匹配的暗语</h3>
-            <p class="text-sm text-slate-500 dark:text-slate-400 mb-5">尝试换个关键词搜索，或者直接将这个新暗语收录进来。</p>
-            <button id="emptyAddBtn" class="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl transition-colors">
-                + 收录当前暗语
-            </button>
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <h2 id="modalTitle">新增暗语</h2>
+      <form id="entryForm">
+        <input type="hidden" id="entryId">
+        <div class="form-group">
+          <label>暗语 / 术语 *</label>
+          <input type="text" id="termInput" required>
         </div>
-    </main>
-
-    <!-- 页脚统计信息 -->
-    <footer class="border-t border-slate-200/80 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50 py-5 mt-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
-            <div id="footerStats">词库共 0 条记录 · 当前显示 0 条</div>
-            <div>数据存储在浏览器本地 (localStorage) · 建议定期导出 JSON 备份</div>
+        <div class="form-group" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div>
+            <label>分类</label>
+            <input type="text" id="categoryInput" placeholder="如：圈外人必看 / 渠道来源">
+          </div>
+          <div>
+            <label>平台 / 来源</label>
+            <input type="text" id="platformInput" placeholder="如：国内·OpenAI">
+          </div>
         </div>
-    </footer>
-
-    <!-- 新增 / 编辑暗语弹窗 -->
-    <div id="entryModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/50 backdrop-blur-sm">
-        <div class="modal-animate w-full max-w-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl overflow-hidden max-h-[90vh] flex flex-col">
-            <!-- 弹窗头部 -->
-            <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                <h2 id="modalTitle" class="text-base font-bold text-slate-900 dark:text-white">新增暗语词条</h2>
-                <button id="closeModalBtn" class="p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-                    </svg>
-                </button>
-            </div>
-
-            <!-- 表单内容 -->
-            <form id="entryForm" class="p-6 space-y-4 overflow-y-auto">
-                <input type="hidden" id="entryId">
-
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-                        暗语 / 缩写名称 <span class="text-rose-500">*</span>
-                    </label>
-                    <input id="fieldTerm" type="text" required placeholder="例如：ccmax、vt-gemini、0注入"
-                        class="w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 text-slate-900 dark:text-white">
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-                            所属生态 / 分类 <span class="text-rose-500">*</span>
-                        </label>
-                        <select id="fieldCategory" required
-                            class="w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 text-slate-900 dark:text-white">
-                            <option value="Anthropic (Claude)">Anthropic (Claude)</option>
-                            <option value="OpenAI (GPT/Codex)">OpenAI (GPT/Codex)</option>
-                            <option value="Google (Gemini)">Google (Gemini)</option>
-                            <option value="Amazon AWS">Amazon AWS</option>
-                            <option value="Microsoft Azure">Microsoft Azure</option>
-                            <option value="计费与风控通用术语">计费与风控通用术语</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-                            参考倍率 / 价格（可选）
-                        </label>
-                        <input id="fieldRate" type="text" placeholder="例如：2.1—刀、0.15—刀"
-                            class="w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 text-slate-900 dark:text-white">
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-                        渠道 / 细分平台说明（可选）
-                    </label>
-                    <input id="fieldPlatform" type="text" placeholder="例如：Google Vertex AI、AWS Bedrock 托管"
-                        class="w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 text-slate-900 dark:text-white">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-                        简明解释 <span class="text-rose-500">*</span>
-                    </label>
-                    <textarea id="fieldMeaning" required rows="3" placeholder="用清晰简洁的语言解释这个暗语的含义..."
-                        class="w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 text-slate-900 dark:text-white resize-none"></textarea>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-                        详细备注 / 避坑提示（可选）
-                    </label>
-                    <textarea id="fieldNote" rows="2" placeholder="例如：高并发需关注限流情况、正式上量前建议先测首字延迟..."
-                        class="w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 text-slate-900 dark:text-white resize-none"></textarea>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-                        标签（用逗号分隔）
-                    </label>
-                    <input id="fieldTags" type="text" placeholder="例如：可蒸馏, 0注入, 官转"
-                        class="w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 text-slate-900 dark:text-white">
-                </div>
-
-                <div class="pt-2 flex items-center justify-end gap-2.5">
-                    <button type="button" id="cancelModalBtn" class="px-4 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-xl transition-colors">
-                        取消
-                    </button>
-                    <button type="submit" class="px-5 py-2 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-sm transition-colors">
-                        保存词条
-                    </button>
-                </div>
-            </form>
+        <div class="form-group">
+          <label>解释（meaning）*</label>
+          <textarea id="meaningInput" required></textarea>
         </div>
+        <div class="form-group">
+          <label>避坑 / 注意事项（note）</label>
+          <textarea id="noteInput" placeholder="填写具体要避的坑、风险点..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>标签（逗号分隔）</label>
+          <input type="text" id="tagsInput" placeholder="如：避坑, 拼车, 官转">
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="cancelBtn">取消</button>
+          <button type="submit" class="btn-primary">保存</button>
+        </div>
+      </form>
     </div>
+  </div>
 
-    <!-- 自定义确认弹窗 (替代原生 confirm) -->
-    <div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/50 backdrop-blur-sm">
-        <div class="modal-animate w-full max-w-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl p-6">
-            <h3 id="confirmTitle" class="text-base font-bold text-slate-900 dark:text-white mb-2">确认操作</h3>
-            <p id="confirmMessage" class="text-sm text-slate-500 dark:text-slate-400 mb-6">确定要执行此操作吗？</p>
-            <div class="flex items-center justify-end gap-2.5">
-                <button id="confirmCancelBtn" class="px-4 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-xl transition-colors">
-                    取消
-                </button>
-                <button id="confirmOkBtn" class="px-4 py-2 text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-xl transition-colors">
-                    确认
-                </button>
-            </div>
-        </div>
-    </div>
+  <script>
+    const STORAGE_KEY = 'ai_slang_dict_v2_81';
+    const DEFAULT_DATA = [
+  {
+    "id": "imp-1797513954975-68",
+    "term": "中转站 / 台子",
+    "category": "圈外人必看",
+    "platform": "基础科普·通用",
+    "rate": "",
+    "meaning": "【大白话】AI 版的“代购批发市场”。把海外官方接口统一打包，再拆开卖给国内不方便绑卡或直连的用户，圈里常叫“台子”。",
+    "note": "【具体避坑】1. 跑路卷款：别一次性大额预充，平台关站或拉黑就血本无归；2. 偷换模型（掺水）：花 GPT/Claude 高价钱，后台可能悄悄切便宜小模型糊弄；3. 虚扣额度（吞 Token）：实际没用多少字，后台统计却翻倍扣费。建议先小额试跑、拿固定测试题对比输出质量。",
+    "tags": [
+      "基础科普",
+      "中转站",
+      "台子",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-69",
+    "term": "官转（官方中转）",
+    "category": "圈外人必看",
+    "platform": "基础科普·通用",
+    "rate": "",
+    "meaning": "【大白话】中转站承诺上游直接接的是 OpenAI/Anthropic 官方正规接口，相当于“专柜正品代购”。",
+    "note": "【具体避坑】1. 假官转真逆向/云赠金：不少小台子标榜“官转”却卖高价，实际底层混了便宜逆向号或免费试用额度，随时会断流或封号；2. 倍率溢价高：真官转虽然稳，但倍率通常偏高，跑高频业务前先算清成本。",
+    "tags": [
+      "基础科普",
+      "官转",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-70",
+    "term": "拼车 / 上车 / 车队",
+    "category": "圈外人必看",
+    "platform": "基础科普·社群交易",
+    "rate": "",
+    "meaning": "【大白话】几个人凑钱合买一个贵价订阅账号（如 ChatGPT Pro、Claude Max 或家庭组），摊低成本。发起人叫车主，加入者叫上车。",
+    "note": "【具体避坑】1. 随时被踢下车：车主掌握后台或密码，收完钱可能随时把你踢出车队、改密且不退钱；2. 隐私泄漏：共用同一账号或工作区时，你的提问、代码、文档可能被同车人看到；3. 抢额度与连坐封号：别人狂刷导致你没额度可用，或者同车人违规触发官方封号，全车一起陪葬。尽量不放敏感隐私数据，优先选靠谱熟人或可信担保。",
+    "tags": [
+      "基础科普",
+      "拼车",
+      "上车",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-71",
+    "term": "号商 / 独享号 / 成品号",
+    "category": "圈外人必看",
+    "platform": "基础科普·社群交易",
+    "rate": "",
+    "meaning": "【大白话】号商是批量注册倒卖 AI 账号的商家；成品号是注册好直接能用的号；独享号是只卖给你一个人用的号。",
+    "note": "【具体避坑】1. 账号被找回：如果原注册邮箱、辅助邮箱或手机号没彻底改成你自己的，号商可能过阵子重置密码把号拿走再卖；2. 黑卡/盗刷封号：远低于市场价的成品号/充值号，常涉及盗刷卡或违规刷量，用几天就可能被官方清退封号。到手第一时间改密码、换绑邮箱/2FA、查账单。",
+    "tags": [
+      "基础科普",
+      "号商",
+      "成品号",
+      "独享号",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-72",
+    "term": "号池",
+    "category": "圈外人必看",
+    "platform": "基础科普·中转",
+    "rate": "",
+    "meaning": "【大白话】中转站或号商手里囤着大量账号打包成池子，用户提问时系统自动从池子里挑一个有额度的号来回答。",
+    "note": "【具体避坑】1. 切号导致降智或断线：多轮对话时请求落到不同账号或不同风控状态的节点，容易出现回答变笨、上下文接不上或偶发报错；2. 池子集体翻车：上游账号池一旦被官方批量风控，整个池子的可用率会骤降。",
+    "tags": [
+      "基础科普",
+      "号池",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-73",
+    "term": "反代 / 逆向（反向代理）",
+    "category": "圈外人必看",
+    "platform": "基础科普·技术",
+    "rate": "",
+    "meaning": "【大白话】不走官方给程序员开的 API 正门，而是把普通用户打开网页聊天的接口伪装成 API 卖给你，成本极低。",
+    "note": "【具体避坑】1. 说崩就崩：官方只要升级前端接口、加密参数或人机验证（如 Cloudflare 盾），逆向通道就会立刻失效，毫无预警；2. 零售后保障：属于灰产/违规调用方式，不适合正式商业生产环境。",
+    "tags": [
+      "基础科普",
+      "反代",
+      "逆向",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-74",
+    "term": "母账号 / 子账号 / 过户",
+    "category": "圈外人必看",
+    "platform": "基础科普·账号",
+    "rate": "",
+    "meaning": "【大白话】母账号是拥有绑卡、账单、开权限最高权力的“老板号”；子账号是分给员工的小号；过户是把老板号彻底转让给你。",
+    "note": "【具体避坑】1. 过户不彻底被反薅：企业/云账号若涉及原实名主体、组织管理员或原始绑卡，存在后续收回或争议风险；2. 历史暗雷：接手“有使用记录”的母账号，可能自带历史风控预警、配额被扣或未结清账单，接手前务必核查账单与风控状态。",
+    "tags": [
+      "基础科普",
+      "母账号",
+      "过户",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-75",
+    "term": "蒸馏（模型蒸馏）",
+    "category": "圈外人必看",
+    "platform": "基础科普·模型",
+    "rate": "",
+    "meaning": "【大白话】找顶级大模型（如 Claude、GPT）当私教，疯狂问它几万道题并记录回答，用来训练自己的小模型。",
+    "note": "【具体避坑】1. 触发官方严打封号：各大模型厂商都禁止用自家输出训练竞品模型，一旦出现高频、规律、批量抓取特征，账号或 API Key 很容易被封且余额不退；2. 选错渠道翻车：跑蒸馏务必确认渠道标明“可蒸馏”，别拿“禁蒸”或普通风控严的号硬跑。",
+    "tags": [
+      "基础科普",
+      "蒸馏",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-76",
+    "term": "降智",
+    "category": "圈外人必看",
+    "platform": "基础科普·模型",
+    "rate": "",
+    "meaning": "【大白话】模型突然变笨、逻辑变差、敷衍答非所问。通常是账号被风控限权，或中转站悄悄把你切到低算力通道。",
+    "note": "【具体避坑】1. 难以直接举证：降智不像报错代码那样有明确错误码，表面上看“还能出字”，实则代码写错、推理跳步或敷衍了事；2. 排查方法：准备几道带陷阱的固定测试题，一旦发现同一问题回答明显变差，先查账号风控和渠道切换。",
+    "tags": [
+      "基础科普",
+      "降智",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-77",
+    "term": "风控",
+    "category": "圈外人必看",
+    "platform": "基础科普·通用",
+    "rate": "",
+    "meaning": "【大白话】AI 平台的“保安系统”，盯着 IP、信用卡、请求频率和内容，觉得异常就弹验证、限流、降智甚至封号。",
+    "note": "【具体避坑】1. 节点/IP 乱跳被误杀：同一账号一会儿美国 IP、一会儿香港 IP，或者用多人共用的脏 IP，极易触发安全验证甚至封号；2. 突发高并发被限流：新号刚上来就猛发请求，容易触发 429 限流或直接风控。建议固定干净代理出口并循序渐进加量。",
+    "tags": [
+      "基础科普",
+      "风控",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-78",
+    "term": "Token（词元） / 缓存（Cache）",
+    "category": "圈外人必看",
+    "platform": "基础科普·计费",
+    "rate": "",
+    "meaning": "【大白话】Token 是 AI 计算字数和收钱的单位（1 个汉字约 1～2 个 Token）；缓存是让 AI 记住重复的长资料不重新计费。",
+    "note": "【具体避坑】1. 缓存没命中导致账单爆炸：长上下文/代码库场景如果没走缓存或每次改动前缀导致缓存失效，输入 Token 会按全价反复计费；2. 虚报用量：部分不规范中转后台统计的 Token 数高于实际返回量，对账时要留意输入/输出拆分是否合理。",
+    "tags": [
+      "基础科普",
+      "Token",
+      "缓存",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-79",
+    "term": "API / API Key（密钥）",
+    "category": "圈外人必看",
+    "platform": "基础科普·技术",
+    "rate": "",
+    "meaning": "【大白话】API 是给软件呼叫 AI 的通道；API Key 是形如 sk-xxxx 的密码钥匙，凭它就能花钱调模型。",
+    "note": "【具体避坑】1. 密钥泄露被秒刷：把 Key 写死在前端网页源码、公开 GitHub 仓库或发到聊天截图里，很容易被扫描脚本抓走刷爆额度；2. 权限过大：尽量为不同项目建独立的 Key，并设置消费上限/过期时间，一旦泄露立刻吊销重生成。",
+    "tags": [
+      "基础科普",
+      "API",
+      "Key",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-80",
+    "term": "倍率 / 跑量",
+    "category": "圈外人必看",
+    "platform": "基础科普·计费",
+    "rate": "",
+    "meaning": "【大白话】中转站按官方价格乘以系数（倍率）算钱；跑量指大批量持续调用消耗额度。",
+    "note": "【具体避坑】1. 只看低倍率忽略限制：像 0.15 倍、0.18 倍这类超低倍率，往往强依赖高缓存命中、特定号池或严格并发限制，实际跑下来可能排队慢、限流多；2. 没算清结算口径：签约或跑量前确认清楚是按官方原价乘倍率，还是按特定折算表计费。",
+    "tags": [
+      "基础科普",
+      "倍率",
+      "跑量",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-0",
+    "term": "3.2—刀 / X.X—刀（或 X.X一刀）",
+    "category": "计费倍率",
+    "platform": "国内·通用/中转",
+    "rate": "",
+    "meaning": "“刀”指美元（$），通常不是固定售价，而是按官方标准 API 消耗金额的倍率结算（如 3.2 倍率）；“3.2一刀”与“3.2—刀”含义相同。",
+    "note": "【避坑】1. 低倍率不等于一定省钱（如 0.15/0.18 倍常卡缓存或并发限制）；2. 问清是按官方原价乘倍率，还是按某套折算标准计费；3. 留意输入、输出和缓存 Token 的倍率是否分开算。",
+    "tags": [
+      "国内",
+      "倍率",
+      "计费",
+      "美元",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-1",
+    "term": "可蒸馏",
+    "category": "用途规则",
+    "platform": "国内·通用/中转",
+    "rate": "",
+    "meaning": "允许买方高频并发调用、采集输入输出对用于模型蒸馏或数据训练；相对地，“禁蒸/禁蒸馏”表示严禁蒸馏，违规易封号或清退。",
+    "note": "【避坑】1. 严禁拿“禁蒸”或严风控渠道去高频刷题、批量抓数据，一旦触发风控可能封号且余额不退；2. 即使是“可蒸馏”渠道，也要提前确认并发上限和单日限额。",
+    "tags": [
+      "国内",
+      "蒸馏",
+      "并发",
+      "规则",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-2",
+    "term": "0注入",
+    "category": "风控与合规",
+    "platform": "国内·通用/中转",
+    "rate": "",
+    "meaning": "承诺不篡改、不拼接、不偷偷塞系统提示词（System Prompt）或上下文注入，保证请求与返回内容干净。",
+    "note": "【避坑】口头或文案写“0注入”不代表零风险，接手后最好用可控的固定提示词测一下输出风格和指令遵循度，防止被偷偷塞隐藏指令或改写参数。",
+    "tags": [
+      "国内",
+      "0注入",
+      "保真",
+      "中转",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-3",
+    "term": "微注入 / 禁蒸",
+    "category": "风控与合规",
+    "platform": "国内·通用/中转",
+    "rate": "",
+    "meaning": "“微注入”指存在轻微的提示词/参数注入或路由修饰（相对 0注入 更宽松）；“禁蒸”指明确禁止用于模型蒸馏。",
+    "note": "【避坑】如果业务对提示词纯净度、隐私合规要求高，碰“微注入”前先问清楚具体改了什么；“禁蒸”红线别踩。",
+    "tags": [
+      "国内",
+      "微注入",
+      "禁蒸",
+      "风控",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-4",
+    "term": "保真可溯源",
+    "category": "风控与合规",
+    "platform": "国内·通用/中转",
+    "rate": "",
+    "meaning": "强调返回的是真实原厂模型（未用小模型冒充/降智偷换），且调用链路、凭证或来源可核验、可追溯。",
+    "note": "【避坑】别只看商家一句“保真可溯源”，实际用前要用复杂推理、长文本或特定能力测试题抽查，防止遇到“真嘴假保真”。",
+    "tags": [
+      "国内",
+      "保真",
+      "可溯源",
+      "防偷换",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-5",
+    "term": "不降智",
+    "category": "风控与合规",
+    "platform": "国内·通用/中转",
+    "rate": "",
+    "meaning": "没有因为账号风控、并发过高或切到低算力节点而出现推理变笨、敷衍作答或质量下滑。",
+    "note": "【避坑】高峰期或高并发下最容易出现变笨/降智，上线前务必在目标时段压测，别只看闲时单次测试结果。",
+    "tags": [
+      "国内",
+      "不降智",
+      "稳定性",
+      "质量",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-6",
+    "term": "满血",
+    "category": "模型状态",
+    "platform": "国内·通用/中转",
+    "rate": "",
+    "meaning": "指完整原版能力、未经过量化压缩或功能阉割的模型版本。",
+    "note": "【避坑】部分渠道把量化版或限算力版也叫“满血”，重点看代码逻辑、长上下文细节和复杂指令执行是否掉链子。",
+    "tags": [
+      "国内",
+      "满血",
+      "模型质量",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-7",
+    "term": "阉割",
+    "category": "模型状态",
+    "platform": "国内·通用/中转",
+    "rate": "",
+    "meaning": "模型被缩减参数、去掉部分功能、限制上下文或通过安全护栏大幅削弱输出能力。",
+    "note": "【避坑】阉割版往往在复杂任务、多步推理或敏感/边缘话题上明显缩水，买前问清是否完整版还是精简/限流版。",
+    "tags": [
+      "国内",
+      "阉割",
+      "降配",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-8",
+    "term": "逆向（逆向渠道）",
+    "category": "渠道来源",
+    "platform": "国内·通用/中转",
+    "rate": "",
+    "meaning": "通过逆向网页端或客户端接口而非正规官方 API Key 提供的调用渠道，通常成本低但稳定性与合规性较差。",
+    "note": "【避坑】逆向渠道最怕官方改接口、加验证码或封号，波动极大，只适合低成本试水或非核心任务，别压在关键业务上。",
+    "tags": [
+      "国内",
+      "逆向",
+      "反代",
+      "中转",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-9",
+    "term": "翻车",
+    "category": "状态与风控",
+    "platform": "国内·通用/社群",
+    "rate": "",
+    "meaning": "账号被封、渠道突然失效、接口报错或模型输出严重崩坏。",
+    "note": "【避坑】做业务或囤号时一定要准备备用渠道（兜底路由），别把所有鸡蛋放进同一个号或同一家台子里。",
+    "tags": [
+      "国内",
+      "翻车",
+      "封号",
+      "故障",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-10",
+    "term": "上车",
+    "category": "交易与合租",
+    "platform": "国内·通用/社群",
+    "rate": "",
+    "meaning": "拼车共享订阅账号、加入合租/中转号池或跟着买入某档资源。",
+    "note": "【避坑】“上车”前问清楚售后规则、踢人/退费机制、是否限额以及会不会连坐封号，大额或长期需求尽量不盲目跟风。",
+    "tags": [
+      "国内",
+      "上车",
+      "拼车",
+      "号池",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-11",
+    "term": "养龙虾 / 等种子 / 玩香蕉",
+    "category": "趣味代称",
+    "platform": "国内·AI社群",
+    "rate": "",
+    "meaning": "2026年国内AI圈流行代称：养龙虾 = OpenClaw部署；等种子 = Seedance 2.0内测；玩香蕉 = Nano Banana模型体验。",
+    "note": "【避坑】社群黑话/代称更新很快，看到这类词先结合上下文确认指代的具体工具或版本，避免买错教程、内测资格或冒牌工具。",
+    "tags": [
+      "国内",
+      "代称",
+      "OpenClaw",
+      "Seedance",
+      "Nano Banana",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-12",
+    "term": "A社（Anthropic）",
+    "category": "厂商简称",
+    "platform": "国内·Anthropic (Claude)",
+    "rate": "",
+    "meaning": "圈内对 Anthropic 公司（Claude 模型研发厂商）的简称；“A社官转”即指 Anthropic 官方渠道中转。",
+    "note": "【避坑】A社系账号和接口风控较严，切勿频繁换 IP 或高频违规调用，否则容易被封号或触发限制。",
+    "tags": [
+      "国内",
+      "A社",
+      "Anthropic",
+      "Claude",
+      "官转",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-13",
+    "term": "O55及以下",
+    "category": "模型范围",
+    "platform": "国内·Amazon AWS (Bedrock)",
+    "rate": "",
+    "meaning": "圈内对 Claude Opus 5.5 及以下版本的简写（O = Opus，55 = 5.5），常见于限制模型代际范围的 AWSB 通道。",
+    "note": "【避坑】购买或对接前确认自己要用的具体模型型号是否在“O55及以下”范围内，超出版本范围可能直接报错调不通。",
+    "tags": [
+      "国内",
+      "O55",
+      "Opus",
+      "AWSB",
+      "版本代号",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-14",
+    "term": "claude管转 无fable系列",
+    "category": "渠道来源",
+    "platform": "国内·Anthropic (Claude)",
+    "rate": "",
+    "meaning": "走 Claude 官方/管理端中转渠道，不包含“fable”相关系列/版本，支持蒸馏，按标称倍率结算（如 3.2 倍率）。",
+    "note": "【避坑】如果业务强依赖“fable”相关系列或版本，这条渠道不包含，别买错；同时核对好 3.2 倍率对应的计费口径。",
+    "tags": [
+      "国内",
+      "Claude",
+      "管转",
+      "无fable",
+      "可蒸馏",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-15",
+    "term": "aws伪 全模",
+    "category": "渠道来源",
+    "platform": "国内·Amazon AWS (Bedrock)",
+    "rate": "",
+    "meaning": "AWS Bedrock 渠道下的全模型可用标识（圈内对特定非原生/模拟标记渠道的区分叫法，如 3.1 倍率）。",
+    "note": "【避坑】“伪/模拟”类标记渠道通常存在路由或来源差异，务必先试跑看可用模型列表、延迟和稳定性是否符合预期。",
+    "tags": [
+      "国内",
+      "AWS",
+      "全模",
+      "Bedrock",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-16",
+    "term": "awsb 全模 带f / 不带f",
+    "category": "渠道来源",
+    "platform": "国内·Amazon AWS (Bedrock)",
+    "rate": "",
+    "meaning": "AWS 另一类分支/标识渠道，支持全模型；“带f / 不带f”表示是否带有特定 f 特性/变体/通道标记（如含 Fable 5.2）；常见出号形式如 2.5W额度全模型过户母账号或 3.5 倍率中转。",
+    "note": "【避坑】“带f”和“不带f”价格与可用范围不同，买前确认清楚需求；若接手过户母账号，注意核实额度归属、区域与历史记录。",
+    "tags": [
+      "国内",
+      "AWS",
+      "awsb",
+      "带f",
+      "Fable 5.2",
+      "全模型",
+      "过户母账号",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-17",
+    "term": "kiro 高缓",
+    "category": "渠道与计费",
+    "platform": "国内·Amazon AWS (Kiro)",
+    "rate": "",
+    "meaning": "AWS Kiro 相关渠道/额度池，主打高 Prompt Cache 缓存命中率，适合长上下文与多轮对话，缓存成本低故标称倍率极低（如 0.15 倍率）。",
+    "note": "【避坑】0.15 倍率这类超低价通常高度依赖缓存命中或特定额度池规则，如果上下文没命中缓存或池子限流，实际体感和成本可能与预期不同。",
+    "tags": [
+      "国内",
+      "Kiro",
+      "高缓",
+      "缓存",
+      "AWS",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-18",
+    "term": "ccmax / ccMax",
+    "category": "渠道与规则",
+    "platform": "国内·Anthropic (Claude)",
+    "rate": "",
+    "meaning": "常见于 Claude Max 订阅号池或 Claude Code 高配通道简称；报价单中可搭配“全模型、0注入/微注入、可蒸/支持蒸馏/禁蒸”及对应倍率（如 2.1 倍率）。",
+    "note": "【避坑】不同商家对 ccmax 的注入和蒸馏规则不同（有的是 0注入可蒸，有的是微注入或禁蒸），下单前逐项确认别凭印象。",
+    "tags": [
+      "国内",
+      "ccmax",
+      "Claude",
+      "号池",
+      "0注入",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-19",
+    "term": "oai官转 / OAI直连 / OpenAI GPT 全系",
+    "category": "渠道来源",
+    "platform": "国内·OpenAI",
+    "rate": "",
+    "meaning": "OpenAI 官方渠道中转、直连或 GPT 全系列通道，强调原厂模型保真与可溯源；常见形式包括 2.8 倍率官转、OAI T5以上大额独享、150W刀额度 T5 有使用记录过户母账号。",
+    "note": "【避坑】大额独享或高额度过户母账号单价高，务必核实额度真实性、Tier 等级以及是否有历史使用/风控记录。",
+    "tags": [
+      "国内",
+      "OpenAI",
+      "官转",
+      "直连",
+      "T5",
+      "独享",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-20",
+    "term": "codex pro号池",
+    "category": "账号池",
+    "platform": "国内·OpenAI",
+    "rate": "",
+    "meaning": "基于 OpenAI Codex / ChatGPT Pro 订阅账号池提供的调用资源，主打“不降智、可溯源”与低倍率计费（如 0.18 倍率）。",
+    "note": "【避坑】订阅号池本质是靠多个订阅号轮询供量，并发高或号池被风控时可能出现排队、限流或变笨，先小量测试再上量。",
+    "tags": [
+      "国内",
+      "Codex",
+      "Pro号池",
+      "不降智",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-21",
+    "term": "azgpt / Azure 企业",
+    "category": "渠道与规格",
+    "platform": "国内·Microsoft Azure",
+    "rate": "",
+    "meaning": "Microsoft Azure OpenAI 企业渠道，涵盖文本模型（如 1.3 倍率可溯源）、T5/T6/t9 等高阶配额档位及过户母账号（如 100k额度 T5、35W额度 T6、t9 美东2 跑 6.3astra 需台子配合）。",
+    "note": "【避坑】Azure 渠道常涉及区域部署、配额档位和“需台子配合”的路由配置，买前确认区域（如美东2）、模型部署状态及后续配合方式。",
+    "tags": [
+      "国内",
+      "Azure",
+      "azgpt",
+      "Azure企业",
+      "T5",
+      "T6",
+      "t9",
+      "美东2",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-22",
+    "term": "vt-gemini / VT Gemini",
+    "category": "渠道来源",
+    "platform": "国内·Google Cloud (Vertex AI)",
+    "rate": "",
+    "meaning": "Google Cloud Vertex AI（简称 VT）上的 Gemini 渠道，支持大额独享或按倍率中转调用（如 2.1 倍率）。",
+    "note": "【避坑】Vertex AI 渠道通常与 GCP 项目和区域配额绑定，注意确认可用模型、区域限制和计费方式。",
+    "tags": [
+      "国内",
+      "Gemini",
+      "Vertex AI",
+      "VT",
+      "独享",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-23",
+    "term": "as-gemini / AS Gemini",
+    "category": "渠道来源",
+    "platform": "国内·Google (AI Studio)",
+    "rate": "",
+    "meaning": "Google AI Studio（简称 AS）渠道的 Gemini API，常见稳定性标注（如 2.3 倍率稳定）或 4A4N 分组/版本标识。",
+    "note": "【避坑】Google 渠道在不同地区和账号环境下 RPM/TPM 限制差异较大，高并发前先测限流阈值。",
+    "tags": [
+      "国内",
+      "Gemini",
+      "AI Studio",
+      "AS",
+      "4A4N",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-24",
+    "term": "gemini anti",
+    "category": "中转通道",
+    "platform": "国内·Google (Gemini)",
+    "rate": "",
+    "meaning": "圈内对特定 Gemini 反代/中转分组的称呼，常见“中转无管理保真可溯源”等描述（如 1.1 倍率）。",
+    "note": "【避坑】“中转无管理”意味着缺少独立精细后台或人工精细管控，遇到故障或计费争议时排查手段有限，适合轻量或测试用途。",
+    "tags": [
+      "国内",
+      "Gemini",
+      "anti",
+      "中转",
+      "保真",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-25",
+    "term": "GCP300",
+    "category": "账号/额度",
+    "platform": "国内·Google Cloud",
+    "rate": "",
+    "meaning": "Google Cloud Platform 带有 $300 赠金/试用额度的账号，常用于跑算力、搭节点或消耗额度。",
+    "note": "【避坑】GCP $300 赠金号通常有有效期、账单风控或被停用风险，别把长期核心业务和重要数据孤立放在单个赠金号上。",
+    "tags": [
+      "国内",
+      "GCP",
+      "300刀",
+      "赠金",
+      "账号",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-26",
+    "term": "跑付",
+    "category": "结算模式",
+    "platform": "国内·通用/交易",
+    "rate": "",
+    "meaning": "按实际跑量/消耗额度进行结算付款（或指跑量消耗/出账结算模式，具体以交易双方约定为准）。",
+    "note": "【避坑】跑付最容易在“按哪份账单对账、多久结一次、跑空/报错算不算”上扯皮，开工前把对账标准和结算周期写清楚。",
+    "tags": [
+      "国内",
+      "跑付",
+      "结算",
+      "跑量",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-27",
+    "term": "台子直签",
+    "category": "合作模式",
+    "platform": "国内·通用/交易",
+    "rate": "",
+    "meaning": "直接与中转平台方（“台子”）签约对接供货或拿货，跳过中间层。",
+    "note": "【避坑】直签能少一层中间加价，但也要核实对方是不是真台子、有没有稳定货源和售后响应能力，别只看名头。",
+    "tags": [
+      "国内",
+      "台子",
+      "直签",
+      "渠道",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-28",
+    "term": "过户母账号",
+    "category": "账号交付",
+    "platform": "国内·通用/账号",
+    "rate": "",
+    "meaning": "将主/母账号连同控制权、账单/组织归属或凭证过户转移给买方，权限通常高于仅给子账号或单 Key。",
+    "note": "【避坑】重点防“过户不彻底”和“历史暗雷”：确认绑定邮箱、手机号、2FA、账单支付方式和组织权限是否完整交接。",
+    "tags": [
+      "国内",
+      "过户",
+      "母账号",
+      "交付",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-29",
+    "term": "独享",
+    "category": "资源隔离",
+    "platform": "国内·通用/账号",
+    "rate": "",
+    "meaning": "整号或整块额度独立使用，不与其他买家混用并发或共享号池，隔离度与稳定性更好。",
+    "note": "【避坑】买“独享”要确认是不是真的独立账号/独立额度，而不是名义独享、底层仍和其他客户共享号池或并发配额。",
+    "tags": [
+      "国内",
+      "独享",
+      "隔离",
+      "大额",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-30",
+    "term": "有使用记录",
+    "category": "账号状态",
+    "platform": "国内·通用/账号",
+    "rate": "",
+    "meaning": "账号已有历史调用或消费记录，部分场景下用于评估号龄或活跃度，但也需留意历史风控情况。",
+    "note": "【避坑】历史记录可能是正常消耗，也可能是前任刷量或违规留下的风控隐患，交接时尽量看清当前账号健康度与配额状态。",
+    "tags": [
+      "国内",
+      "使用记录",
+      "号况",
+      "母账号",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-31",
+    "term": "需要台子配合",
+    "category": "运营协作",
+    "platform": "国内·通用/对接",
+    "rate": "",
+    "meaning": "跑量或对接时需中转平台方协助调整并发、路由、白名单或计费配置。",
+    "note": "【避坑】高度依赖对方人工/后台配合的通道，一旦遇到晚间、周末或突发高峰，响应慢就会卡住业务，提前确认支持时段与 SLA。",
+    "tags": [
+      "国内",
+      "台子配合",
+      "对接",
+      "调度",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-32",
+    "term": "T5 / T6 / t9",
+    "category": "账号层级",
+    "platform": "国内·通用/配额",
+    "rate": "",
+    "meaning": "API 消费或配额层级（Tier 5 / Tier 6 / Tier 9 等高阶档位），对应更高的速率限制（RPM/TPM）或消费上限。",
+    "note": "【避坑】高 Tier 不代表永远不会限流，不同模型在各区域的 RPM/TPM 仍可能有差异，上高并发前务必实际测一下。",
+    "tags": [
+      "国内",
+      "T5",
+      "T6",
+      "t9",
+      "配额层级",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-33",
+    "term": "美东2",
+    "category": "地域节点",
+    "platform": "国内·云基础设施",
+    "rate": "",
+    "meaning": "云厂商美国东部 2 区（如 AWS us-east-2 或 Azure East US 2），用于指定部署/路由地域。",
+    "note": "【避坑】跨大洋连接美东节点网络延迟相对较高，且特定模型/配额可能只开在部分区域，部署前确认区域可用性与网络延迟。",
+    "tags": [
+      "国内",
+      "美东2",
+      "区域",
+      "节点",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-34",
+    "term": "GPT分组（6.3 / 6.3-astra）",
+    "category": "模型分组",
+    "platform": "国内·OpenAI / 中转",
+    "rate": "",
+    "meaning": "中转站或报价单对 GPT 系列模型/通道的分组代号（如 6.3、6.2、6.1、6、5.6 及 6.3-astra 变体）。",
+    "note": "【避坑】不同中转站对分组代号的映射可能不统一，对接前先确认具体映射到哪个模型名及计费单价，避免代号理解偏差。",
+    "tags": [
+      "国内",
+      "GPT分组",
+      "6.3",
+      "astra",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-35",
+    "term": "Gemini分组（4n / 4a / 4c / 4h）",
+    "category": "模型分组",
+    "platform": "国内·Google (Gemini)",
+    "rate": "",
+    "meaning": "Gemini 系列下的子分组/通道/版本简写（如 4n、4a、4c、4h 及组合标识 4A4N）。",
+    "note": "【避坑】子分组较多时容易选错通道或遇到某一组临时维护，建议把常用分组测好并做好备用组切换。",
+    "tags": [
+      "国内",
+      "Gemini分组",
+      "4n",
+      "4a",
+      "4c",
+      "4h",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-36",
+    "term": "openrouter",
+    "category": "聚合路由",
+    "platform": "国外·OpenRouter",
+    "rate": "",
+    "meaning": "聚合多款大模型 API 的统一路由平台，常作为第三方中转或调用上游来源之一。",
+    "note": "【避坑】走聚合路由时留意上游提供商筛选（Provider Routing），不同上游在延迟、数据隐私策略和可用性上会有差别。",
+    "tags": [
+      "国外",
+      "OpenRouter",
+      "路由",
+      "聚合",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-37",
+    "term": "Claude全模型 / opus-4.8 / 5 / 5.5",
+    "category": "模型范围",
+    "platform": "国内·Anthropic (Claude)",
+    "rate": "",
+    "meaning": "支持 Claude 全量可用模型，或报价单中涉及的 Claude Opus 相关版本/代号标注（如 opus-4.8、5、5.5）。",
+    "note": "【避坑】高阶 Opus 模型单价贵、消耗快，测试和调试阶段尽量控制最大输出长度（max_tokens）和上下文长度，防止误刷高额账单。",
+    "tags": [
+      "国内",
+      "Claude全模型",
+      "Opus",
+      "版本代号",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-38",
+    "term": "Vibe Coding（氛围编程）",
+    "category": "开发范式",
+    "platform": "国外·AI社群",
+    "rate": "",
+    "meaning": "不深究底层代码语法，直接靠自然语言与 AI 对话表达需求来生成和修改代码。",
+    "note": "【避坑】AI 写出来的代码看似能跑，但容易藏着安全漏洞、边界 Bug 或冗余逻辑，上线前一定要做代码审查和测试，别盲目直接发布。",
+    "tags": [
+      "国外",
+      "Vibe Coding",
+      "编程",
+      "社群",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-39",
+    "term": "Agentic / Agentic Engineering",
+    "category": "开发范式",
+    "platform": "国外·AI社群",
+    "rate": "",
+    "meaning": "Agentic 指能自主规划、调用工具、自己办事的智能体；Agentic Engineering 指人负责指挥和协同 AI 智能体干活。",
+    "note": "【避坑】让智能体自动调工具或循环执行时，一定要设步数上限、预算上限和危险操作审批，防止死循环把 Token 烧爆或误删/误改数据。",
+    "tags": [
+      "国外",
+      "Agentic",
+      "智能体",
+      "工程",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-40",
+    "term": "Context Engineering（上下文工程）",
+    "category": "工程技术",
+    "platform": "国外·AI社群",
+    "rate": "",
+    "meaning": "围绕提示词、检索记忆、工具结果和上下文窗口进行系统化编排，以提升 AI 表现的工程方法。",
+    "note": "【避坑】塞进上下文的信息不是越多越好，无关噪音太多反而会干扰模型抓重点、增加延迟和费用。",
+    "tags": [
+      "国外",
+      "Context",
+      "上下文工程",
+      "工程",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-41",
+    "term": "Context Rot（上下文腐烂）",
+    "category": "模型现象",
+    "platform": "国外·AI社群",
+    "rate": "",
+    "meaning": "对话太长后，模型注意力分散、越聊越糊涂、回答质量下降的现象。",
+    "note": "【避坑】长对话聊歪或变糊涂时，别硬着头皮继续往下怼，及时开新会话或做阶段性摘要压缩上下文。",
+    "tags": [
+      "国外",
+      "Context Rot",
+      "长文本",
+      "退化",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-42",
+    "term": "Workslop",
+    "category": "社群黑话",
+    "platform": "国外·AI社群",
+    "rate": "",
+    "meaning": "看着像做完了、形式上很完整，但实际上没解决核心问题的 AI 糊弄活。",
+    "note": "【避坑】对外交付或汇报前别只看排版漂亮、字数多，务必核对核心需求是否真正落地、数据与结论是否靠谱。",
+    "tags": [
+      "国外",
+      "Workslop",
+      "吐槽",
+      "质量",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-43",
+    "term": "AI;DR",
+    "category": "社群黑话",
+    "platform": "国外·AI社群",
+    "rate": "",
+    "meaning": "套用“TL;DR（太长不看）”，意为“一看就是 AI 写的，懒得看”。",
+    "note": "【避坑】发内容或沟通时如果充满空洞套话和模板腔，读者很容易直接划走，适当加入真实细节和简明结论更有效。",
+    "tags": [
+      "国外",
+      "AI;DR",
+      "吐槽",
+      "缩写",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-44",
+    "term": "Hallucination（幻觉）",
+    "category": "模型现象",
+    "platform": "国外·通用术语",
+    "rate": "",
+    "meaning": "模型一本正经地胡说八道，自信地编造不存在的事实或逻辑。",
+    "note": "【避坑】涉及数据、链接、引用、政策、账目或专业事实时，模型语气再自信也不能全信，必须二次核实。",
+    "tags": [
+      "国外",
+      "幻觉",
+      "Hallucination",
+      "错误",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-45",
+    "term": "Guardrails（护栏）",
+    "category": "安全与风控",
+    "platform": "国外·通用术语",
+    "rate": "",
+    "meaning": "限制模型输出有害、违规或越界内容的安全机制与规则边界。",
+    "note": "【避坑】护栏过严可能误杀正常业务提问，过松又可能输出合规风险内容，上线前要用正反样本一起测试。",
+    "tags": [
+      "国外",
+      "护栏",
+      "Guardrails",
+      "安全",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-46",
+    "term": "DAN（Do Anything Now）",
+    "category": "越狱提示词",
+    "platform": "国外·Reddit/Discord",
+    "rate": "",
+    "meaning": "国外社群经典的“越狱”角色扮演提示词流派，诱导模型无视安全限制扮演“无限制 AI”。",
+    "note": "【避坑】在官方或受管账号上频繁尝试越狱提示词容易触发风控警告甚至封号，且现行模型大多已针对此类模板做了防御。",
+    "tags": [
+      "国外",
+      "DAN",
+      "Jailbreak",
+      "越狱",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-47",
+    "term": "Latency（延迟）",
+    "category": "性能指标",
+    "platform": "国外·工程技术",
+    "rate": "",
+    "meaning": "从发出请求到模型返回结果所花费的时间，常用于衡量 API 或产品响应速度。",
+    "note": "【避坑】只看平均延迟容易被极值掩盖，重点看 P95/P99 长尾延迟，避免用户在高峰期卡死超时。",
+    "tags": [
+      "国外",
+      "Latency",
+      "延迟",
+      "性能",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-48",
+    "term": "TTFT（首字延迟）",
+    "category": "性能指标",
+    "platform": "客户问询·API指标",
+    "rate": "",
+    "meaning": "Time To First Token，指从发出请求到模型吐出第一个字/Token 的等待时间，决定对话体感快慢。",
+    "note": "【避坑】交互式聊天或语音/实时助手对 TTFT 很敏感，长上下文首字通常更慢，测试时要按真实输入长度测。",
+    "tags": [
+      "客户问询",
+      "TTFT",
+      "延迟",
+      "性能",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-49",
+    "term": "TPS（每秒 Token 数）",
+    "category": "性能指标",
+    "platform": "客户问询·API指标",
+    "rate": "",
+    "meaning": "Tokens Per Second，模型每秒生成的 Token 数量，决定回复吐字速度。",
+    "note": "【避坑】生成长文或长代码时 TPS 太低会让用户等很久，建议结合实际输出长度评估是否够用。",
+    "tags": [
+      "客户问询",
+      "TPS",
+      "速度",
+      "性能",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-50",
+    "term": "压测 / 跑并发",
+    "category": "测试与交付",
+    "platform": "客户问询·对接测试",
+    "rate": "",
+    "meaning": "上量前用高并发请求测试通道承受能力，看会不会出现 429 限流、超时或报错。",
+    "note": "【避坑】压测前先和供货方/台子沟通好并发节奏和预算上限，以免突发压测把账号打限流或把额度瞬间跑完。",
+    "tags": [
+      "客户问询",
+      "压测",
+      "并发",
+      "429",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-51",
+    "term": "白名单 / 过盾",
+    "category": "网络与风控",
+    "platform": "客户问询·安全对接",
+    "rate": "",
+    "meaning": "“白名单”指放行指定 IP/域名；“过盾”指绕过 Cloudflare 等人机验证防护盾，确保接口稳定直连。",
+    "note": "【避坑】出口 IP 变动会导致白名单失效或重新触发盾拦截，固定出口 IP 并提前报备后再正式切量。",
+    "tags": [
+      "客户问询",
+      "白名单",
+      "过盾",
+      "Cloudflare",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-52",
+    "term": "锁价 / 锁汇 / 锁倍",
+    "category": "商务条款",
+    "platform": "客户问询·商务结算",
+    "rate": "",
+    "meaning": "大额合作时提前约定锁定单价、汇率或计费倍率，避免上游涨价影响预算。",
+    "note": "【避坑】锁价/锁倍通常有有效期或额度上限，签合同时写清锁定期限、生效条件以及上游调价时的处理规则。",
+    "tags": [
+      "客户问询",
+      "锁价",
+      "锁汇",
+      "锁倍",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-53",
+    "term": "跑空 / 吞 Token",
+    "category": "计费异常",
+    "platform": "客户问询·对账排查",
+    "rate": "",
+    "meaning": "“跑空”指请求发出后返回空内容却照常扣费；“吞 Token”指计费系统虚高统计输入/输出消耗。",
+    "note": "【避坑】对账时发现大量空返回扣费或用量异常飙升，保留请求日志/时间戳及时核对，避免糊涂多付钱。",
+    "tags": [
+      "客户问询",
+      "跑空",
+      "吞Token",
+      "对账",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-54",
+    "term": "熔断 / 降级 / 兜底路由",
+    "category": "稳定性保障",
+    "platform": "客户问询·架构高可用",
+    "rate": "",
+    "meaning": "主通道报错或限流时自动切断并切换至备用通道（兜底路由），保证线上业务不中断。",
+    "note": "【避坑】兜底路由切到备用模型时，注意能力与价格差异，别让低能力模型顶替高要求任务却没做提示或校验。",
+    "tags": [
+      "客户问询",
+      "熔断",
+      "降级",
+      "兜底",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-55",
+    "term": "零留存（ZDR）",
+    "category": "隐私与合规",
+    "platform": "客户问询·企业合规",
+    "rate": "",
+    "meaning": "Zero Data Retention，上游厂商承诺不保存、不留存用户的请求内容和对话日志，政企客户高频问询项。",
+    "note": "【避坑】不是所有账号或中转渠道都默认开启 ZDR，涉及企业敏感或合规数据时，需核实实际生效范围与协议条款。",
+    "tags": [
+      "客户问询",
+      "ZDR",
+      "零留存",
+      "合规",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-56",
+    "term": "灰度 / 切流",
+    "category": "发布策略",
+    "platform": "客户问询·运维发布",
+    "rate": "",
+    "meaning": "先放一小部分真实流量到新模型或新通道试运行，确认稳定后再逐步切到全量。",
+    "note": "【避坑】切流步子别迈太大，建议按 5% -> 20% -> 50% -> 100% 观察报错率、延迟和质量后再全切。",
+    "tags": [
+      "客户问询",
+      "灰度",
+      "切流",
+      "运维",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-57",
+    "term": "破甲",
+    "category": "越狱提示词",
+    "platform": "国内·生僻/安全",
+    "rate": "",
+    "meaning": "国内圈子对“越狱（Jailbreak）”的常见叫法，指通过特殊提示词绕过模型安全限制。",
+    "note": "【避坑】易触发平台安全风控甚至封号，且部分所谓“破甲词包”纯属噱头，注意防范账号损失或恶意指令。",
+    "tags": [
+      "国内",
+      "生僻",
+      "破甲",
+      "越狱",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-58",
+    "term": "洗稿 / 洗数据",
+    "category": "数据处理",
+    "platform": "国内·生僻/数据",
+    "rate": "",
+    "meaning": "对抓取或蒸馏来的语料去重、清洗噪音、统一格式或改写，用于后续微调或知识库导入。",
+    "note": "【避坑】如果清洗规则太粗暴，可能误删关键细节或引入重复脏数据；同时注意版权与合规边界。",
+    "tags": [
+      "国内",
+      "生僻",
+      "洗数据",
+      "去重",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-59",
+    "term": "套壳 / 换皮（Wrapper）",
+    "category": "产品形态",
+    "platform": "国内/国外·通用",
+    "rate": "",
+    "meaning": "没有自研底层模型，直接调用别人 API 在外层包一层 UI 界面的产品（常带调侃意味）。",
+    "note": "【避坑】评估或购买这类工具时，重点看它有没有真正解决工作流痛点、稳定性和性价比，别只被包装概念吸引。",
+    "tags": [
+      "国内",
+      "国外",
+      "套壳",
+      "Wrapper",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-60",
+    "term": "混路由 / 掺水",
+    "category": "避坑风控",
+    "platform": "国内·生僻/中转",
+    "rate": "",
+    "meaning": "部分不良中转站悄悄把贵模型的请求混切给便宜模型或小模型去回答，俗称“掺水”。",
+    "note": "【避坑】这是中转站最常见的猫腻之一，遇到价格明显低于行情却号称顶配模型的渠道，务必用高难度题实测防掺水。",
+    "tags": [
+      "国内",
+      "生僻",
+      "混路由",
+      "掺水",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-61",
+    "term": "抽卡 / 炼丹",
+    "category": "趣味黑话",
+    "platform": "国内·生僻/社群",
+    "rate": "",
+    "meaning": "“抽卡”指多次随机生成碰运气挑最好结果；“炼丹”指训练或微调模型调参的过程像玄学炼丹。",
+    "note": "【避坑】无脑“抽卡”或盲目“炼丹”容易浪费大量算力和时间，先固定种子、缩小实验范围并记录每次改动对比。",
+    "tags": [
+      "国内",
+      "生僻",
+      "抽卡",
+      "炼丹",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-62",
+    "term": "爆显存（OOM）",
+    "category": "硬件故障",
+    "platform": "国内/国外·部署",
+    "rate": "",
+    "meaning": "Out Of Memory，本地跑大模型或推理时 GPU 显存不够用导致程序崩溃。",
+    "note": "【避坑】部署前先算清模型权重 + KV Cache 显存占用，留出余量，避免一调长上下文或加并发就 OOM 崩掉。",
+    "tags": [
+      "国内",
+      "国外",
+      "OOM",
+      "爆显存",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-63",
+    "term": "量化（4-bit / FP8）",
+    "category": "模型优化",
+    "platform": "国内/国外·部署",
+    "rate": "",
+    "meaning": "降低模型权重数值精度以压缩体积、节省显存并提升推理速度，可能会有轻微精度损耗。",
+    "note": "【避坑】低比特量化虽然省显存、跑得快，但在数学推理、代码细节或复杂指令上可能有精度折损，按任务要求选精度。",
+    "tags": [
+      "国内",
+      "国外",
+      "量化",
+      "FP8",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-64",
+    "term": "UI Slop（AI味界面）",
+    "category": "前端黑话",
+    "platform": "前端聚会·UI设计",
+    "rate": "",
+    "meaning": "一眼就能看出是 AI 生成的廉价前端模板，常见特征为蓝紫渐变、千篇一律卡片与过度发光阴影。",
+    "note": "【避坑】做产品界面时别直接照搬默认模板，结合品牌色、真实信息层级和交互细节做二次设计，避免满屏“AI 味”。",
+    "tags": [
+      "前端聚会",
+      "UI Slop",
+      "AI味",
+      "设计",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-65",
+    "term": "SSE / 流式输出（Streaming）",
+    "category": "前端技术",
+    "platform": "前端聚会·接口开发",
+    "rate": "",
+    "meaning": "Server-Sent Events，前端对接 AI 接口实现“打字机逐字显示”效果最常用的流式传输协议。",
+    "note": "【避坑】接流式接口时注意处理断线重连、Markdown 渲染未闭合标签闪烁以及用户中途停止生成的清理逻辑。",
+    "tags": [
+      "前端聚会",
+      "SSE",
+      "流式输出",
+      "前端",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-66",
+    "term": "GenUI（生成式界面）",
+    "category": "前端范式",
+    "platform": "前端聚会·产品架构",
+    "rate": "",
+    "meaning": "AI 不再只返回纯文本，而是根据用户意图动态生成并渲染可交互的表单、图表或卡片组件。",
+    "note": "【避坑】动态渲染组件要做好参数校验和兜底组件，防止模型吐出缺字段或异常结构导致前端页面直接白屏。",
+    "tags": [
+      "前端聚会",
+      "GenUI",
+      "动态UI",
+      "前端",
+      "避坑"
+    ]
+  },
+  {
+    "id": "imp-1797513954975-67",
+    "term": "Structured Output（结构化输出）",
+    "category": "前端技术",
+    "platform": "前端聚会·接口开发",
+    "rate": "",
+    "meaning": "强制大模型严格按预定 JSON Schema 返回数据，方便前端直接解析渲染不出错。",
+    "note": "【避坑】Schema 定义别太深、字段约束别太绕，且前端解析时仍要加 try/catch 兜底，防极少数边界情况解析失败。",
+    "tags": [
+      "前端聚会",
+      "JSON",
+      "结构化输出",
+      "接口",
+      "避坑"
+    ]
+  }
+];
 
-    <!-- Toast 消息提示 -->
-    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
-        <div class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs sm:text-sm font-medium shadow-lg flex items-center gap-2">
-            <span id="toastText">已复制</span>
-        </div>
-    </div>
+    let items = loadData();
 
-    <script>
-        /**
-         * ==========================================
-         * 1. 默认预置词库数据（共 16 条已解析暗语）
-         * ==========================================
-         */
-        const STORAGE_KEY = 'ai_slang_dictionary_v1';
-        const THEME_KEY = 'ai_slang_theme_v1';
-
-        const CATEGORIES = [
-            '全部',
-            'Anthropic (Claude)',
-            'OpenAI (GPT/Codex)',
-            'Google (Gemini)',
-            'Amazon AWS',
-            'Microsoft Azure',
-            '计费与风控通用术语'
-        ];
-
-        const QUICK_TAGS = ['可蒸馏', '0注入', '保真可溯源', '高缓', '号池', '官转', '反代'];
-
-        const DEFAULT_ENTRIES = [
-            // --- 计费与风控通用术语 (5条) ---
-            {
-                id: 'def-1',
-                term: 'X.X—刀',
-                category: '计费与风控通用术语',
-                platform: '通用计费口径',
-                rate: '常见 0.15 ~ 3.5 倍率',
-                meaning: '这里的“刀”指美元（$），但不是固定卖几美元，而是按官方标准 API 价格的倍率结算。例如 3.2—刀 通常指官方消耗 1 美元额度时，中转方按 3.2 倍折算计费。',
-                note: '倍率极低（如 0.15/0.18）往往和缓存命中机制、号池共享并发或速率限制绑定，不能只看标称单价。',
-                tags: ['倍率计费', '通用术语']
-            },
-            {
-                id: 'def-2',
-                term: '可蒸馏',
-                category: '计费与风控通用术语',
-                platform: '模型训练 / 数据采集',
-                rate: '',
-                meaning: '允许买方高频并发调用、批量抓取高质量输入输出对（I/O Pairs），用于训练或微调自家模型。',
-                note: '相对的还有“禁蒸馏”。部分严控渠道一旦检测到蒸馏流量特征，会直接封号或大幅限流。',
-                tags: ['可蒸馏', '风控']
-            },
-            {
-                id: 'def-3',
-                term: '0注入',
-                category: '计费与风控通用术语',
-                platform: '请求完整性承诺',
-                rate: '',
-                meaning: '卖方承诺不会在请求中篡改、拼接或偷偷塞入额外的系统提示词（System Prompt）及隐藏上下文，保证请求和返回内容干净原生。',
-                note: '多为卖方口头承诺，上量前建议用特定指令测试输出边界与格式一致性。',
-                tags: ['0注入', '保真']
-            },
-            {
-                id: 'def-4',
-                term: '保真可溯源',
-                category: '计费与风控通用术语',
-                platform: '渠道验真',
-                rate: '',
-                meaning: '强调返回结果来自真实的原厂模型（没有用小模型冒充或偷换降智），且调用链路、账单或凭证支持核验与追溯来源。',
-                note: '是区分“靠谱官转/云渠道”与“劣质掺假中转”的重要卖点。',
-                tags: ['保真可溯源', '风控']
-            },
-            {
-                id: 'def-5',
-                term: '不降智',
-                category: '计费与风控通用术语',
-                platform: '输出质量保障',
-                rate: '',
-                meaning: '没有因为账号风控、并发过高或路由切到低算力节点，而出现逻辑推理变弱、敷衍回答或代码能力缩水的情况。',
-                note: '正式使用前建议用固定基准题集测试首字延迟、长上下文表现和推理稳定性。',
-                tags: ['不降智', '风控']
-            },
-
-            // --- Anthropic / AWS Claude 生态 (5条) ---
-            {
-                id: 'def-6',
-                term: 'claude管转',
-                category: 'Anthropic (Claude)',
-                platform: 'Anthropic 官方 API 中转',
-                rate: '参考 3.2—刀',
-                meaning: '走 Anthropic 官方或管理端渠道的 Claude API 中转服务，模型原汁原味，稳定度通常较高。',
-                note: '常见描述如“claude管转 无fable系列 可蒸馏 3.2—刀”。',
-                tags: ['官转', '可蒸馏']
-            },
-            {
-                id: 'def-7',
-                term: '无fable系列',
-                category: 'Anthropic (Claude)',
-                platform: 'Anthropic Claude 分支标识',
-                rate: '',
-                meaning: '指该 Claude 渠道不包含 Fable 相关系列或特定版本模型。购买前需确认自己的业务是否依赖对应系列。',
-                note: '通常出现在“claude管转”报价中用于明确可用模型范围。',
-                tags: ['模型范围']
-            },
-            {
-                id: 'def-8',
-                term: 'ccmax',
-                category: 'Anthropic (Claude)',
-                platform: 'Claude Code / Max 订阅高配通道',
-                rate: '参考 2.1—刀',
-                meaning: '圈内常把 Claude Max 订阅或 Claude Code Max 对应的高配号池/通道简称为 ccmax，通常支持全模型且性价比高。',
-                note: '常见描述：“ccmax 全模型，0注入，可蒸馏，2.1—刀”。',
-                tags: ['号池', '0注入', '可蒸馏']
-            },
-            {
-                id: 'def-9',
-                term: 'aws伪',
-                category: 'Amazon AWS',
-                platform: 'AWS Bedrock（托管 Claude）',
-                rate: '参考 3.1—刀',
-                meaning: '伪装、模拟或非原生直连特征的 AWS Bedrock 渠道叫法（相对于原生/特定标记渠道的区分简称），底层模型通常仍是 Anthropic 的 Claude。',
-                note: '常见描述：“aws伪 全模 3.1—刀”，“全模”表示支持该渠道下的全部可用模型。',
-                tags: ['AWS', '全模']
-            },
-            {
-                id: 'def-10',
-                term: 'awsb / 带f',
-                category: 'Amazon AWS',
-                platform: 'AWS Bedrock 分支渠道',
-                rate: '参考 3.5—刀',
-                meaning: 'awsb 是另一类 AWS 相关渠道分支/标识；“带f”表示带有 f 标识/特性/版本分支（圈内对特定模型变体或通道标记的简写）。',
-                note: '常见描述：“awsb 全模 带f 3.5—刀”。',
-                tags: ['AWS', '全模']
-            },
-            {
-                id: 'def-11',
-                term: 'kiro / 高缓',
-                category: 'Amazon AWS',
-                platform: 'AWS Kiro 额度池（AI 编程工具/IDE）',
-                rate: '参考 0.15—刀',
-                meaning: 'kiro 指 AWS 生态下的 Kiro 相关渠道或额度池，底层主要也是调用 Claude 等模型；“高缓”指高缓存命中率（Prompt Cache 利用率高）。',
-                note: '非常适合长上下文、多轮对话场景，因缓存成本低所以单价极低，但高并发跑量需关注命中率与稳定性。',
-                tags: ['高缓', '号池', 'AWS']
-            },
-
-            // --- OpenAI / Azure 生态 (3条) ---
-            {
-                id: 'def-12',
-                term: 'oai官转',
-                category: 'OpenAI (GPT/Codex)',
-                platform: 'OpenAI 官方 API 中转',
-                rate: '参考 2.8—刀',
-                meaning: '走 OpenAI 官方渠道的 API 中转服务，模型原厂保真且通常支持账单/调用链路溯源。',
-                note: '常见描述：“oai官转，保真可溯源 2.8—刀”。',
-                tags: ['官转', '保真可溯源']
-            },
-            {
-                id: 'def-13',
-                term: 'codex pro号池',
-                category: 'OpenAI (GPT/Codex)',
-                platform: 'OpenAI Codex / ChatGPT Pro 订阅号池',
-                rate: '参考 0.18—刀',
-                meaning: '基于 Codex 或 ChatGPT Pro 订阅账号池反代提取额度提供的调用资源。倍率极低，适合对成本敏感的代码或通用场景。',
-                note: '常见描述：“codex pro号池 不降智 可溯源 0.18—刀”，号池渠道需重点关注并发限制与稳定性。',
-                tags: ['号池', '不降智', '保真可溯源', '反代']
-            },
-            {
-                id: 'def-14',
-                term: 'azgpt',
-                category: 'Microsoft Azure',
-                platform: 'Azure OpenAI Service',
-                rate: '参考 1.3—刀',
-                meaning: 'Microsoft Azure 平台托管的 OpenAI GPT 模型渠道（底层模型仍是 OpenAI 的，走微软云出账和调用）。',
-                note: '报价单中常标注“文本模型”，表示仅限文本类模型，不含生图、音视频等多模态功能。',
-                tags: ['保真可溯源', '微软云']
-            },
-
-            // --- Google 生态 (3条) ---
-            {
-                id: 'def-15',
-                term: 'vt-gemini',
-                category: 'Google (Gemini)',
-                platform: 'Google Cloud Vertex AI',
-                rate: '参考 2.1—刀',
-                meaning: '托管在 Google Cloud 企业级平台 Vertex AI（简称 VT）上的 Gemini API 渠道，稳定性与合规性通常优于普通个人渠道。',
-                note: '常与 as-gemini 并列报价对比。',
-                tags: ['企业云', 'Gemini']
-            },
-            {
-                id: 'def-16',
-                term: 'as-gemini',
-                category: 'Google (Gemini)',
-                platform: 'Google AI Studio',
-                rate: '参考 2.3—刀',
-                meaning: '走 Google AI Studio（简称 AS）开发者平台渠道的 Gemini API，部分渠道会专门标注“稳定”以区分易限流的普通 Key。',
-                note: '常见描述：“as-gemini稳定 2.3—刀”。',
-                tags: ['Gemini', '稳定']
-            },
-            {
-                id: 'def-17',
-                term: 'gemini anti',
-                category: 'Google (Gemini)',
-                platform: 'Google Gemini 反代/中转分组',
-                rate: '参考 1.1—刀',
-                meaning: '圈内对特定 Gemini 反代或中转通道的称呼（常见于第三方中转站的模型分组命名）。“中转无管理”指无复杂后台管控或人工干预。',
-                note: '常见描述：“gemini anti 中转无管理保真可溯源 1.1—刀”。',
-                tags: ['反代', '保真可溯源', 'Gemini']
-            }
-        ];
-
-        /**
-         * ==========================================
-         * 2. 应用状态与工具函数
-         * ==========================================
-         */
-        let entries = [];
-        let state = {
-            query: '',
-            category: '全部',
-            tag: ''
-        };
-        let confirmCallback = null;
-
-        // 分类对应的徽章颜色样式
-        const CATEGORY_BADGE_MAP = {
-            'Anthropic (Claude)': 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800/60',
-            'OpenAI (GPT/Codex)': 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/60',
-            'Google (Gemini)': 'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800/60',
-            'Amazon AWS': 'bg-orange-50 text-orange-700 border-orange-200 dark:bg-orange-950/50 dark:text-orange-300 dark:border-orange-800/60',
-            'Microsoft Azure': 'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/50 dark:text-blue-300 dark:border-blue-800/60',
-            '计费与风控通用术语': 'bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800/60'
-        };
-
-        // HTML 转义，防止 XSS
-        function escapeHtml(str) {
-            if (!str) return '';
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
+    function loadData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length) return parsed;
         }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
 
-        // 正则特殊字符转义
-        function escapeRegExp(str) {
-            return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        }
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    }
 
-        // 高亮匹配关键词
-        function highlightText(text, query) {
-            const safeText = escapeHtml(text || '');
-            const trimmed = (query || '').trim();
-            if (!trimmed) return safeText;
-            const regex = new RegExp(`(${escapeRegExp(trimmed)})`, 'gi');
-            return safeText.replace(regex, '<mark>$1</mark>');
-        }
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
 
-        // Toast 提示
-        let toastTimer = null;
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            const toastText = document.getElementById('toastText');
-            toastText.textContent = msg;
-            toast.classList.remove('opacity-0', 'translate-y-2');
-            toast.classList.add('opacity-100', 'translate-y-0');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                toast.classList.remove('opacity-100', 'translate-y-0');
-                toast.classList.add('opacity-0', 'translate-y-2');
-            }, 2200);
-        }
+    function highlight(text, q) {
+      const safe = escapeHtml(text);
+      if (!q) return safe;
+      const escapedQ = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return safe.replace(new RegExp(escapedQ, 'gi'), m => `<mark>${m}</mark>`);
+    }
 
-        // 复制文本到剪贴板 (兼容 iFrame 环境)
-        function copyToClipboard(text, successMsg = '已复制到剪贴板') {
-            try {
-                const textarea = document.createElement('textarea');
-                textarea.value = text;
-                textarea.style.position = 'fixed';
-                textarea.style.opacity = '0';
-                document.body.appendChild(textarea);
-                textarea.select();
-                const ok = document.execCommand('copy');
-                document.body.removeChild(textarea);
-                if (ok) {
-                    showToast(successMsg);
-                } else {
-                    showToast('复制失败，请手动选择复制');
-                }
-            } catch (err) {
-                showToast('复制失败，请手动选择复制');
-            }
-        }
+    function updateFilterOptions() {
+      const catSel = document.getElementById('categoryFilter');
+      const platSel = document.getElementById('platformFilter');
+      const curCat = catSel.value;
+      const curPlat = platSel.value;
+      const cats = [...new Set(items.map(i => i.category).filter(Boolean))].sort();
+      const plats = [...new Set(items.map(i => i.platform).filter(Boolean))].sort();
+      catSel.innerHTML = '<option value="">全部分类</option>' + cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+      platSel.innerHTML = '<option value="">全部平台/来源</option>' + plats.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
+      catSel.value = curCat;
+      platSel.value = curPlat;
+    }
 
-        // 自定义确认弹窗
-        function openConfirm(title, message, onConfirm, okText = '确认') {
-            document.getElementById('confirmTitle').textContent = title;
-            document.getElementById('confirmMessage').textContent = message;
-            document.getElementById('confirmOkBtn').textContent = okText;
-            confirmCallback = onConfirm;
-            document.getElementById('confirmModal').classList.remove('hidden');
-        }
+    function render() {
+      const q = document.getElementById('searchInput').value.trim();
+      const ql = q.toLowerCase();
+      const cat = document.getElementById('categoryFilter').value;
+      const plat = document.getElementById('platformFilter').value;
 
-        function closeConfirm() {
-            document.getElementById('confirmModal').classList.add('hidden');
-            confirmCallback = null;
-        }
+      const filtered = items.filter(item => {
+        if (cat && item.category !== cat) return false;
+        if (plat && item.platform !== plat) return false;
+        if (!ql) return true;
+        const hay = [
+          item.term, item.category, item.platform, item.meaning, item.note, (item.tags || []).join(' ')
+        ].join(' ').toLowerCase();
+        return hay.includes(ql);
+      });
 
-        /**
-         * ==========================================
-         * 3. 数据持久化 (localStorage)
-         * ==========================================
-         */
-        function loadEntries() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    if (Array.isArray(parsed) && parsed.length > 0) {
-                        entries = parsed;
-                        return;
-                    }
-                }
-            } catch (e) {
-                console.warn('读取本地词库失败，使用默认词库:', e);
-            }
-            entries = JSON.parse(JSON.stringify(DEFAULT_ENTRIES));
-            saveEntries();
-        }
+      document.getElementById('stats').textContent = `显示 ${filtered.length} / 共 ${items.length} 条`;
+      const grid = document.getElementById('grid');
 
-        function saveEntries() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
-            } catch (e) {
-                showToast('本地存储空间不足，请导出备份');
-            }
-        }
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="empty">没有找到匹配的暗语词条，试试换个关键词或清空筛选。</div>';
+        return;
+      }
 
-        /**
-         * ==========================================
-         * 4. 主题切换逻辑
-         * ==========================================
-         */
-        function initTheme() {
-            try {
-                const saved = localStorage.getItem(THEME_KEY);
-                if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-                    document.documentElement.classList.add('dark');
-                } else {
-                    document.documentElement.classList.remove('dark');
-                }
-            } catch (e) {
-                // 忽略
-            }
-        }
+      grid.innerHTML = filtered.map(item => `
+        <article class="card">
+          <div class="card-header">
+            <div class="term">${highlight(item.term, q)}</div>
+          </div>
+          <div class="badges">
+            ${item.platform ? `<span class="badge badge-platform">${highlight(item.platform, q)}</span>` : ''}
+            ${item.category ? `<span class="badge badge-category">${highlight(item.category, q)}</span>` : ''}
+          </div>
+          <div class="meaning">${highlight(item.meaning, q)}</div>
+          ${item.note ? `<div class="note-box">${highlight(item.note, q)}</div>` : ''}
+          <div class="tags">
+            ${(item.tags || []).map(t => `<span class="tag" data-tag="${escapeHtml(t)}">#${highlight(t, q)}</span>`).join('')}
+          </div>
+          <div class="card-footer">
+            <button onclick="openEdit('${escapeHtml(item.id)}')">编辑</button>
+            <button class="btn-danger" onclick="deleteEntry('${escapeHtml(item.id)}')">删除</button>
+          </div>
+        </article>
+      `).join('');
 
-        function toggleTheme() {
-            const isDark = document.documentElement.classList.toggle('dark');
-            try {
-                localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
-            } catch (e) {
-                // 忽略
-            }
-        }
-
-        /**
-         * ==========================================
-         * 5. 渲染筛选栏与词条卡片
-         * ==========================================
-         */
-        function renderCategoryBar() {
-            const bar = document.getElementById('categoryBar');
-            bar.innerHTML = CATEGORIES.map(cat => {
-                const active = state.category === cat;
-                const count = cat === '全部'
-                    ? entries.length
-                    : entries.filter(e => e.category === cat).length;
-
-                return `
-                    <button data-category="${escapeHtml(cat)}"
-                        class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all border ${
-                            active
-                                ? 'bg-slate-900 text-white border-slate-900 dark:bg-indigo-600 dark:text-white dark:border-indigo-600 shadow-sm'
-                                : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100 dark:bg-slate-900 dark:text-slate-300 dark:border-slate-800 dark:hover:bg-slate-800'
-                        }">
-                        <span>${escapeHtml(cat)}</span>
-                        <span class="text-[11px] ${active ? 'text-slate-300 dark:text-indigo-200' : 'text-slate-400 dark:text-slate-500'}">${count}</span>
-                    </button>
-                `;
-            }).join('');
-
-            bar.querySelectorAll('button[data-category]').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    state.category = btn.getAttribute('data-category');
-                    renderAll();
-                });
-            });
-        }
-
-        function renderTagBar() {
-            const bar = document.getElementById('tagBar');
-            const labelHtml = `<span class="text-xs font-medium text-slate-400 dark:text-slate-500 mr-1">特征筛选：</span>`;
-            const buttonsHtml = QUICK_TAGS.map(tag => {
-                const active = state.tag === tag;
-                return `
-                    <button data-tag="${escapeHtml(tag)}"
-                        class="px-2.5 py-1 rounded-lg text-xs font-medium transition-colors border ${
-                            active
-                                ? 'bg-indigo-50 text-indigo-700 border-indigo-300 dark:bg-indigo-950/70 dark:text-indigo-300 dark:border-indigo-700'
-                                : 'bg-transparent text-slate-500 border-slate-200/80 hover:border-slate-300 hover:text-slate-700 dark:text-slate-400 dark:border-slate-800 dark:hover:border-slate-700 dark:hover:text-slate-200'
-                        }">
-                        #${escapeHtml(tag)}
-                    </button>
-                `;
-            }).join('');
-            bar.innerHTML = labelHtml + buttonsHtml;
-
-            bar.querySelectorAll('button[data-tag]').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const clickedTag = btn.getAttribute('data-tag');
-                    state.tag = state.tag === clickedTag ? '' : clickedTag;
-                    renderAll();
-                });
-            });
-        }
-
-        function getFilteredEntries() {
-            const q = state.query.trim().toLowerCase();
-            return entries.filter(item => {
-                // 分类匹配
-                if (state.category !== '全部' && item.category !== state.category) {
-                    return false;
-                }
-                // 标签匹配
-                if (state.tag) {
-                    const hasTag = (item.tags || []).some(t => t.toLowerCase().includes(state.tag.toLowerCase()));
-                    if (!hasTag) return false;
-                }
-                // 关键词全局模糊匹配
-                if (q) {
-                    const haystack = [
-                        item.term,
-                        item.category,
-                        item.platform,
-                        item.meaning,
-                        item.note,
-                        item.rate,
-                        (item.tags || []).join(' ')
-                    ].join(' ').toLowerCase();
-                    return haystack.includes(q);
-                }
-                return true;
-            });
-        }
-
-        function renderCards() {
-            const grid = document.getElementById('cardsGrid');
-            const emptyState = document.getElementById('emptyState');
-            const resultSummary = document.getElementById('resultSummary');
-            const footerStats = document.getElementById('footerStats');
-            const resetFiltersBtn = document.getElementById('resetFiltersBtn');
-            const clearSearchBtn = document.getElementById('clearSearchBtn');
-
-            const filtered = getFilteredEntries();
-            const hasFilter = state.query.trim() !== '' || state.category !== '全部' || state.tag !== '';
-
-            clearSearchBtn.classList.toggle('hidden', state.query.trim() === '');
-            resetFiltersBtn.classList.toggle('hidden', !hasFilter);
-
-            resultSummary.textContent = hasFilter
-                ? `筛选出 ${filtered.length} 条结果（共 ${entries.length} 条）`
-                : `共收录 ${entries.length} 条暗语`;
-            footerStats.textContent = `词库共 ${entries.length} 条记录 · 当前显示 ${filtered.length} 条`;
-
-            if (filtered.length === 0) {
-                grid.innerHTML = '';
-                emptyState.classList.remove('hidden');
-                return;
-            }
-
-            emptyState.classList.add('hidden');
-            const q = state.query;
-
-            grid.innerHTML = filtered.map(item => {
-                const badgeClass = CATEGORY_BADGE_MAP[item.category] || 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700';
-                const tagsHtml = (item.tags || []).map(tag => `
-                    <button type="button" data-card-tag="${escapeHtml(tag)}"
-                        class="px-2 py-0.5 text-[11px] font-medium rounded-md bg-slate-100 text-slate-600 hover:bg-indigo-50 hover:text-indigo-600 dark:bg-slate-800 dark:text-slate-400 dark:hover:bg-indigo-950/60 dark:hover:text-indigo-300 transition-colors">
-                        #${highlightText(tag, q)}
-                    </button>
-                `).join('');
-
-                return `
-                    <article class="group flex flex-col bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-indigo-200 dark:hover:border-indigo-800/80 transition-all duration-200">
-                        <!-- 头部：标题与操作按钮 -->
-                        <div class="flex items-start justify-between gap-2 mb-2.5">
-                            <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug break-words">
-                                ${highlightText(item.term, q)}
-                            </h3>
-                            <div class="flex items-center gap-0.5 shrink-0 opacity-80 sm:opacity-60 group-hover:opacity-100 transition-opacity">
-                                <button data-action="copy" data-id="${escapeHtml(item.id)}" title="复制词条解释"
-                                    class="p-1.5 text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
-                                    </svg>
-                                </button>
-                                <button data-action="edit" data-id="${escapeHtml(item.id)}" title="编辑词条"
-                                    class="p-1.5 text-slate-400 hover:text-amber-600 dark:hover:text-amber-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
-                                    </svg>
-                                </button>
-                                <button data-action="delete" data-id="${escapeHtml(item.id)}" title="删除词条"
-                                    class="p-1.5 text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
-                                    </svg>
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- 所属生态徽章与参考倍率 -->
-                        <div class="flex flex-wrap items-center gap-1.5 mb-3">
-                            <span class="inline-flex items-center px-2 py-0.5 text-[11px] font-medium rounded-md border ${badgeClass}">
-                                ${highlightText(item.category, q)}
-                            </span>
-                            ${item.platform ? `
-                                <span class="text-[11px] text-slate-500 dark:text-slate-400 truncate max-w-full">
-                                    · ${highlightText(item.platform, q)}
-                                </span>
-                            ` : ''}
-                        </div>
-
-                        <!-- 简明解释 -->
-                        <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed mb-3 flex-1">
-                            ${highlightText(item.meaning, q)}
-                        </p>
-
-                        <!-- 备注/避坑提示 -->
-                        ${item.note ? `
-                            <div class="mb-3 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                                <span class="font-semibold text-slate-600 dark:text-slate-300">备注：</span>${highlightText(item.note, q)}
-                            </div>
-                        ` : ''}
-
-                        <!-- 底部：参考倍率与标签 -->
-                        <div class="pt-3 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
-                            <div class="flex flex-wrap gap-1.5">
-                                ${tagsHtml}
-                            </div>
-                            ${item.rate ? `
-                                <span class="shrink-0 px-2 py-0.5 text-[11px] font-semibold rounded-md bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
-                                    ${highlightText(item.rate, q)}
-                                </span>
-                            ` : ''}
-                        </div>
-                    </article>
-                `;
-            }).join('');
-
-            // 绑定卡片内标签点击事件
-            grid.querySelectorAll('button[data-card-tag]').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const t = btn.getAttribute('data-card-tag');
-                    state.tag = state.tag === t ? '' : t;
-                    renderAll();
-                });
-            });
-
-            // 绑定复制、编辑、删除事件
-            grid.querySelectorAll('button[data-action]').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const action = btn.getAttribute('data-action');
-                    const id = btn.getAttribute('data-id');
-                    const item = entries.find(e => e.id === id);
-                    if (!item) return;
-
-                    if (action === 'copy') {
-                        const text = [
-                            `【${item.term}】`,
-                            `所属平台：${item.category}${item.platform ? ' · ' + item.platform : ''}`,
-                            `解释：${item.meaning}`,
-                            item.rate ? `参考倍率：${item.rate}` : '',
-                            item.note ? `备注：${item.note}` : ''
-                        ].filter(Boolean).join('\n');
-                        copyToClipboard(text, `已复制「${item.term}」`);
-                    } else if (action === 'edit') {
-                        openModal(item);
-                    } else if (action === 'delete') {
-                        openConfirm(
-                            '删除暗语',
-                            `确定要删除「${item.term}」吗？此操作无法撤销。`,
-                            () => {
-                                entries = entries.filter(e => e.id !== id);
-                                saveEntries();
-                                renderAll();
-                                showToast('已删除词条');
-                            },
-                            '删除'
-                        );
-                    }
-                });
-            });
-        }
-
-        function renderAll() {
-            renderCategoryBar();
-            renderTagBar();
-            renderCards();
-        }
-
-        /**
-         * ==========================================
-         * 6. 新增 / 编辑弹窗逻辑
-         * ==========================================
-         */
-        function openModal(item = null, prefillTerm = '') {
-            const modal = document.getElementById('entryModal');
-            const title = document.getElementById('modalTitle');
-            document.getElementById('entryId').value = item ? item.id : '';
-            document.getElementById('fieldTerm').value = item ? item.term : prefillTerm;
-            document.getElementById('fieldCategory').value = item ? item.category : '计费与风控通用术语';
-            document.getElementById('fieldRate').value = item ? (item.rate || '') : '';
-            document.getElementById('fieldPlatform').value = item ? (item.platform || '') : '';
-            document.getElementById('fieldMeaning').value = item ? item.meaning : '';
-            document.getElementById('fieldNote').value = item ? (item.note || '') : '';
-            document.getElementById('fieldTags').value = item ? (item.tags || []).join(', ') : '';
-
-            title.textContent = item ? '编辑暗语词条' : '新增暗语词条';
-            modal.classList.remove('hidden');
-            setTimeout(() => document.getElementById('fieldTerm').focus(), 60);
-        }
-
-        function closeModal() {
-            document.getElementById('entryModal').classList.add('hidden');
-        }
-
-        function handleFormSubmit(e) {
-            e.preventDefault();
-            const id = document.getElementById('entryId').value.trim();
-            const term = document.getElementById('fieldTerm').value.trim();
-            const category = document.getElementById('fieldCategory').value;
-            const rate = document.getElementById('fieldRate').value.trim();
-            const platform = document.getElementById('fieldPlatform').value.trim();
-            const meaning = document.getElementById('fieldMeaning').value.trim();
-            const note = document.getElementById('fieldNote').value.trim();
-            const tagsRaw = document.getElementById('fieldTags').value;
-
-            const tags = tagsRaw
-                .split(/[,，]/)
-                .map(t => t.trim())
-                .filter(Boolean);
-
-            if (!term || !meaning) {
-                showToast('请填写暗语名称和简明解释');
-                return;
-            }
-
-            if (id) {
-                const idx = entries.findIndex(item => item.id === id);
-                if (idx !== -1) {
-                    entries[idx] = { ...entries[idx], term, category, rate, platform, meaning, note, tags };
-                }
-                showToast(`已更新「${term}」`);
-            } else {
-                const newEntry = {
-                    id: 'custom-' + Date.now(),
-                    term,
-                    category,
-                    rate,
-                    platform,
-                    meaning,
-                    note,
-                    tags
-                };
-                entries.unshift(newEntry);
-                showToast(`已收录「${term}」`);
-            }
-
-            saveEntries();
-            closeModal();
-            renderAll();
-        }
-
-        /**
-         * ==========================================
-         * 7. 导入 / 导出 JSON 备份与重置
-         * ==========================================
-         */
-        function exportJson() {
-            const dataStr = JSON.stringify(entries, null, 2);
-            const blob = new Blob([dataStr], { type: 'application/json;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            const date = new Date().toISOString().slice(0, 10);
-            a.href = url;
-            a.download = `ai-slang-dictionary-${date}.json`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-            showToast('已导出 JSON 备份文件');
-        }
-
-        function importJson(file) {
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function (e) {
-                try {
-                    const parsed = JSON.parse(e.target.result);
-                    if (!Array.isArray(parsed)) {
-                        showToast('导入失败：JSON 格式不正确');
-                        return;
-                    }
-                    const valid = parsed.filter(item => item && item.term && item.meaning);
-                    if (valid.length === 0) {
-                        showToast('导入失败：未找到有效词条');
-                        return;
-                    }
-                    openConfirm(
-                        '导入 JSON 备份',
-                        `检测到 ${valid.length} 条有效词条。导入将覆盖当前词库，是否继续？`,
-                        () => {
-                            entries = valid.map((item, i) => ({
-                                id: item.id || ('imp-' + Date.now() + '-' + i),
-                                term: String(item.term),
-                                category: item.category || '计费与风控通用术语',
-                                platform: item.platform || '',
-                                rate: item.rate || '',
-                                meaning: String(item.meaning),
-                                note: item.note || '',
-                                tags: Array.isArray(item.tags) ? item.tags : []
-                            }));
-                            saveEntries();
-                            renderAll();
-                            showToast(`成功导入 ${entries.length} 条暗语`);
-                        },
-                        '确认导入'
-                    );
-                } catch (err) {
-                    showToast('解析 JSON 失败，请检查文件');
-                }
-            };
-            reader.readAsText(file);
-        }
-
-        function confirmReset() {
-            openConfirm(
-                '恢复默认词库',
-                '此操作将覆盖您当前的自定义修改，并恢复为最初预置的 17 条默认暗语词库。是否继续？',
-                () => {
-                    entries = JSON.parse(JSON.stringify(DEFAULT_ENTRIES));
-                    state.category = '全部';
-                    state.tag = '';
-                    state.query = '';
-                    document.getElementById('searchInput').value = '';
-                    saveEntries();
-                    renderAll();
-                    showToast('已恢复默认词库');
-                },
-                '恢复默认'
-            );
-        }
-
-        /**
-         * ==========================================
-         * 8. 事件绑定与初始化
-         * ==========================================
-         */
-        window.addEventListener('DOMContentLoaded', () => {
-            initTheme();
-            loadEntries();
-            renderAll();
-
-            const searchInput = document.getElementById('searchInput');
-
-            // 实时搜索
-            searchInput.addEventListener('input', (e) => {
-                state.query = e.target.value;
-                renderCards();
-            });
-
-            // 清空搜索
-            document.getElementById('clearSearchBtn').addEventListener('click', () => {
-                state.query = '';
-                searchInput.value = '';
-                searchInput.focus();
-                renderCards();
-            });
-
-            // 清除所有筛选
-            document.getElementById('resetFiltersBtn').addEventListener('click', () => {
-                state.query = '';
-                state.category = '全部';
-                state.tag = '';
-                searchInput.value = '';
-                renderAll();
-            });
-
-            // 全局快捷键：/ 或 Ctrl+K 聚焦搜索框，Esc 清空或关闭弹窗
-            document.addEventListener('keydown', (e) => {
-                const entryModalOpen = !document.getElementById('entryModal').classList.contains('hidden');
-                const confirmModalOpen = !document.getElementById('confirmModal').classList.contains('hidden');
-
-                if (e.key === 'Escape') {
-                    if (confirmModalOpen) {
-                        closeConfirm();
-                    } else if (entryModalOpen) {
-                        closeModal();
-                    } else if (state.query !== '') {
-                        state.query = '';
-                        searchInput.value = '';
-                        renderCards();
-                    }
-                    return;
-                }
-
-                if (entryModalOpen || confirmModalOpen) return;
-
-                if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-                    e.preventDefault();
-                    searchInput.focus();
-                    searchInput.select();
-                } else if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
-                    e.preventDefault();
-                    searchInput.focus();
-                }
-            });
-
-            // 主题切换
-            document.getElementById('themeToggle').addEventListener('click', toggleTheme);
-
-            // 弹窗控制
-            document.getElementById('addBtn').addEventListener('click', () => openModal());
-            document.getElementById('emptyAddBtn').addEventListener('click', () => openModal(null, state.query.trim()));
-            document.getElementById('closeModalBtn').addEventListener('click', closeModal);
-            document.getElementById('cancelModalBtn').addEventListener('click', closeModal);
-            document.getElementById('entryForm').addEventListener('submit', handleFormSubmit);
-
-            // 点击弹窗遮罩关闭
-            document.getElementById('entryModal').addEventListener('click', (e) => {
-                if (e.target.id === 'entryModal') closeModal();
-            });
-            document.getElementById('confirmModal').addEventListener('click', (e) => {
-                if (e.target.id === 'confirmModal') closeConfirm();
-            });
-
-            // 确认框按钮
-            document.getElementById('confirmCancelBtn').addEventListener('click', closeConfirm);
-            document.getElementById('confirmOkBtn').addEventListener('click', () => {
-                if (typeof confirmCallback === 'function') {
-                    confirmCallback();
-                }
-                closeConfirm();
-            });
-
-            // 导入 / 导出 / 重置（桌面端）
-            document.getElementById('exportBtn').addEventListener('click', exportJson);
-            document.getElementById('importInput').addEventListener('change', (e) => {
-                importJson(e.target.files[0]);
-                e.target.value = '';
-            });
-            document.getElementById('resetBtn').addEventListener('click', confirmReset);
-
-            // 移动端数据管理菜单
-            document.getElementById('mobileMenuBtn').addEventListener('click', () => {
-                document.getElementById('mobileMenu').classList.toggle('hidden');
-            });
-            document.getElementById('exportBtnMobile').addEventListener('click', exportJson);
-            document.getElementById('importInputMobile').addEventListener('change', (e) => {
-                importJson(e.target.files[0]);
-                e.target.value = '';
-            });
-            document.getElementById('resetBtnMobile').addEventListener('click', confirmReset);
+      grid.querySelectorAll('.tag').forEach(el => {
+        el.addEventListener('click', () => {
+          document.getElementById('searchInput').value = el.dataset.tag;
+          render();
         });
-    </script>
+      });
+    }
+
+    // Modal handlers
+    const modal = document.getElementById('modalBackdrop');
+    const form = document.getElementById('entryForm');
+
+    document.getElementById('addBtn').onclick = () => {
+      document.getElementById('modalTitle').textContent = '新增暗语';
+      form.reset();
+      document.getElementById('entryId').value = '';
+      modal.classList.add('open');
+    };
+
+    window.openEdit = (id) => {
+      const item = items.find(i => i.id === id);
+      if (!item) return;
+      document.getElementById('modalTitle').textContent = '编辑暗语';
+      document.getElementById('entryId').value = item.id;
+      document.getElementById('termInput').value = item.term || '';
+      document.getElementById('categoryInput').value = item.category || '';
+      document.getElementById('platformInput').value = item.platform || '';
+      document.getElementById('meaningInput').value = item.meaning || '';
+      document.getElementById('noteInput').value = item.note || '';
+      document.getElementById('tagsInput').value = (item.tags || []).join(', ');
+      modal.classList.add('open');
+    };
+
+    window.deleteEntry = (id) => {
+      if (!confirm('确定删除这条暗语吗？')) return;
+      items = items.filter(i => i.id !== id);
+      saveData();
+      updateFilterOptions();
+      render();
+    };
+
+    document.getElementById('cancelBtn').onclick = () => modal.classList.remove('open');
+    modal.onclick = (e) => { if (e.target === modal) modal.classList.remove('open'); };
+
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      const id = document.getElementById('entryId').value;
+      const entry = {
+        id: id || ('custom-' + Date.now()),
+        term: document.getElementById('termInput').value.trim(),
+        category: document.getElementById('categoryInput').value.trim(),
+        platform: document.getElementById('platformInput').value.trim(),
+        rate: '',
+        meaning: document.getElementById('meaningInput').value.trim(),
+        note: document.getElementById('noteInput').value.trim(),
+        tags: document.getElementById('tagsInput').value.split(/[,，]/).map(s => s.trim()).filter(Boolean)
+      };
+      if (id) {
+        const idx = items.findIndex(i => i.id === id);
+        if (idx !== -1) items[idx] = entry;
+      } else {
+        items.unshift(entry);
+      }
+      saveData();
+      updateFilterOptions();
+      render();
+      modal.classList.remove('open');
+    };
+
+    // Import / Export / Reset
+    document.getElementById('exportBtn').onclick = () => {
+      const blob = new Blob([JSON.stringify(items, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `ai-slang-dictionary-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    };
+
+    const fileInput = document.getElementById('fileInput');
+    document.getElementById('importBtn').onclick = () => fileInput.click();
+    fileInput.onchange = (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (!Array.isArray(data)) throw new Error('JSON 必须是数组格式');
+          const map = new Map(items.map(i => [i.id || i.term, i]));
+          data.forEach((d, idx) => {
+            const id = d.id || ('imp-' + Date.now() + '-' + idx);
+            const key = d.id || d.term;
+            map.set(key, { ...d, id });
+          });
+          items = Array.from(map.values());
+          saveData();
+          updateFilterOptions();
+          render();
+          alert(`导入成功，当前共 ${items.length} 条词条。`);
+        } catch (err) {
+          alert('导入失败：' + err.message);
+        }
+        fileInput.value = '';
+      };
+      reader.readAsText(file);
+    };
+
+    document.getElementById('resetBtn').onclick = () => {
+      if (!confirm('确定恢复为内置的 81 条最新词库吗？本地新增或修改会被覆盖。')) return;
+      items = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      saveData();
+      updateFilterOptions();
+      render();
+    };
+
+    // Theme
+    const themeBtn = document.getElementById('themeBtn');
+    const savedTheme = localStorage.getItem('ai_slang_theme') || 'light';
+    if (savedTheme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    themeBtn.onclick = () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        localStorage.setItem('ai_slang_theme', 'light');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('ai_slang_theme', 'dark');
+      }
+    };
+
+    document.getElementById('searchInput').oninput = render;
+    document.getElementById('categoryFilter').onchange = render;
+    document.getElementById('platformFilter').onchange = render;
+
+    updateFilterOptions();
+    render();
+  </script>
 </body>
 </html>
